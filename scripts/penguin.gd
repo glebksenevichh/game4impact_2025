@@ -9,6 +9,8 @@ extends CharacterBody3D
 @export var down_slope_speed_increase = 0
 @export var up_slope_speed_decrease_while_sliding = 20.0
 @export var down_slope_speed_increase_while_sliding = 20.0
+@export var height_to_kill = -5.0
+@export var ui: UIFade
 
 var max_speed = 0
 var target_rotation_y = 0
@@ -18,7 +20,7 @@ var last_frame_position: Vector3
 var animation_blend = 0
 var xform: Transform3D
 var has_landed = false
-var smooth_normal = Vector3.FORWARD
+var smooth_normal = Vector3.UP
 
 func _ready():
 	$XRotator/AnimationPlayer.animation_finished.connect(_on_animation_finished)
@@ -32,9 +34,10 @@ func _physics_process(delta: float) -> void:
 	
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		$XRotator/AnimationTree.active = false
 		velocity.y = jump_velocity
-		$XRotator/AnimationPlayer.play("jump")
+		if !is_sliding:
+			$XRotator/AnimationTree.active = false
+			$XRotator/AnimationPlayer.play("jump")
 	
 	# Handle movement.
 	var direction = 0
@@ -89,7 +92,7 @@ func _physics_process(delta: float) -> void:
 	max_speed = move_toward(max_speed, target_speed, acceleration * delta)
 	
 	if is_on_floor():
-		smooth_normal = smooth_normal.move_toward(normal, 5.0 * delta)
+		smooth_normal = smooth_normal.move_toward(normal, 3 * delta)
 		align_with_floor(smooth_normal)
 		$XRotator.global_transform = xform
 	
@@ -101,7 +104,11 @@ func _physics_process(delta: float) -> void:
 		if !has_landed:
 			$XRotator/AnimationTree.active = false
 			$XRotator/AnimationPlayer.play("land")
+			is_sliding = false
 			has_landed = true
+	
+	if position.y < height_to_kill:
+		_die()
 	
 
 func align_with_floor(floor_normal):
@@ -116,3 +123,6 @@ func _on_animation_finished(anim_name: String):
 		$XRotator/AnimationTree.active = true
 	if anim_name == "land":
 		$XRotator/AnimationTree.active = true
+
+func _die():
+	ui.fade_to_black()

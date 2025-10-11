@@ -282,6 +282,9 @@ floor_max_angle = 1.2287118
 floor_snap_length = 0.2
 script = ExtResource("1_o7lby")
 jump_velocity = 18.0
+acceleration = 10.0
+down_slope_speed_increase_while_sliding = 40.0
+height_to_kill = -10.0
 
 [node name="XRotator" type="Node3D" parent="."]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1, 0)
@@ -310,9 +313,6 @@ transform = Transform3D(1.8809365, -0.2258353, 0.19967985, 0.27525273, 0.5183903
 
 [node name="Collider" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_kh4wh")
-
-[node name="Camera" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.939051)
 
 [node name="RayCast3D" type="RayCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.619816, 0)
