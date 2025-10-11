@@ -137,7 +137,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(1.91, 1.91, 1.91), Vector3(1.909884, 1.6316326, 1.9102924), Vector3(1.91, 1.91, 1.91)]
+"values": [Vector3(1.91, 1.91, 1.91), Vector3(1.91, 1.177, 1.91), Vector3(1.91, 1.91, 1.91)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false

@@ -18,6 +18,7 @@ var last_frame_position: Vector3
 var animation_blend = 0
 var xform: Transform3D
 var has_landed = false
+var smooth_normal = Vector3.FORWARD
 
 func _ready():
 	$XRotator/AnimationPlayer.animation_finished.connect(_on_animation_finished)
@@ -87,8 +88,10 @@ func _physics_process(delta: float) -> void:
 	# Setting the max speed
 	max_speed = move_toward(max_speed, target_speed, acceleration * delta)
 	
-	align_with_floor(normal)
-	$XRotator.global_transform = xform
+	if is_on_floor():
+		smooth_normal = smooth_normal.move_toward(normal, 5.0 * delta)
+		align_with_floor(smooth_normal)
+		$XRotator.global_transform = xform
 	
 	$XRotator/YRotator.rotation_degrees.y = move_toward($XRotator/YRotator.rotation_degrees.y, target_rotation_y, rotation_speed * delta)
 	
