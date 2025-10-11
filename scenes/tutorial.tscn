@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://c0srx6p6840md"]
+[gd_scene load_steps=5 format=3 uid="uid://c0srx6p6840md"]
 
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="1_8ho6b"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_c13y7"]
 [ext_resource type="Script" uid="uid://ppuoth01e5eh" path="res://scripts/camera_follow.gd" id="3_ph3nu"]
+[ext_resource type="PackedScene" uid="uid://dhavo5grwbwwj" path="res://scenes/shark_obstacle.tscn" id="4_4kmhl"]
 
 [node name="Tutorial" type="Node3D"]
 
@@ -46,3 +47,6 @@ follow_target = NodePath("../Penguin")
 x_min = 8.0
 x_max = 38.0
 y_min = 0.5
+
+[node name="SharkObstacle" parent="." instance=ExtResource("4_4kmhl")]
+transform = Transform3D(0.15, 0, 0, 0, -6.5567085e-09, 0.15, 0, -0.15, -6.5567085e-09, 19.110298, -2.8312602, -0.15790844)

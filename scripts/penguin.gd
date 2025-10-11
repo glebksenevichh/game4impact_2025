@@ -59,7 +59,8 @@ func _physics_process(delta: float) -> void:
 	
 	# Manage sliding controls
 	if Input.is_action_just_pressed("slide"):
-		is_sliding = true
+		if is_on_floor():
+			is_sliding = true
 	if Input.is_action_just_released("slide"):
 		is_sliding = false
 	
