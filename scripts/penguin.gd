@@ -10,6 +10,7 @@ extends CharacterBody3D
 @export var up_slope_speed_decrease_while_sliding = 20.0
 @export var down_slope_speed_increase_while_sliding = 20.0
 @export var height_to_kill = -5.0
+@export var water_level = 0.0
 @export var ui: UIFade
 
 var max_speed = 0
@@ -21,10 +22,15 @@ var animation_blend = 0
 var xform: Transform3D
 var has_landed = false
 var smooth_normal = Vector3.UP
+var splash
+var checkpoint_position: Vector3
+var has_died = false
 
 func _ready():
+	checkpoint_position = position
 	$XRotator/AnimationPlayer.animation_finished.connect(_on_animation_finished)
 	max_speed = base_speed
+	splash = preload("res://scenes/splash.tscn")
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -73,7 +79,7 @@ func _physics_process(delta: float) -> void:
 	$XRotator/AnimationTree.set("parameters/blend_position", animation_blend)
 	
 	# Calculate dot product between surface and Vector3.Down
-	var normal = $RayCast3D.get_collision_normal()
+	var normal = $RayDown.get_collision_normal()
 	var slope_angle_factor = normal.dot(Vector3.DOWN)
 	var position_delta = position.y - last_frame_position.y
 	# Going down slope
@@ -111,6 +117,11 @@ func _physics_process(delta: float) -> void:
 	if position.y < height_to_kill:
 		_die()
 	
+	if position.y < water_level:
+		var new_splash = splash.instantiate()
+		new_splash.position = Vector3(position.x, water_level, position.z)
+		
+	
 
 func align_with_floor(floor_normal):
 	xform = $XRotator.global_transform
@@ -126,4 +137,12 @@ func _on_animation_finished(anim_name: String):
 		$XRotator/AnimationTree.active = true
 
 func _die():
-	ui.fade_to_black()
+	if !has_died:
+		has_died = true
+		ui.full_fade()
+		$DeathTimer.start()
+
+func _on_death_timer_timeout() -> void:
+	print("revived")
+	position = checkpoint_position
+	has_died = false

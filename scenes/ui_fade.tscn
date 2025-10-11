@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://c55m4x2520f0f"]
+[gd_scene load_steps=7 format=3 uid="uid://c55m4x2520f0f"]
 
 [ext_resource type="Script" uid="uid://ceunly4g0gtxj" path="res://scripts/ui_fade.gd" id="1_85inp"]
 
@@ -47,11 +47,28 @@ tracks/0/keys = {
 "values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_1boqy"]
+resource_name = "full_fade"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1boqy"]
 _data = {
 &"RESET": SubResource("Animation_85inp"),
 &"fade_from_black": SubResource("Animation_5ek60"),
-&"fade_to_black": SubResource("Animation_l25eu")
+&"fade_to_black": SubResource("Animation_l25eu"),
+&"full_fade": SubResource("Animation_1boqy")
 }
 
 [node name="UiFade" type="Control"]

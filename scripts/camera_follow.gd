@@ -15,3 +15,10 @@ func _process(delta: float) -> void:
 	position = position.move_toward(follow_target.position + displacement, follow_speed * delta)
 	position.x = clamp(position.x, x_min, x_max)
 	position.y = clamp(position.y, y_min, 9999)
+	if follow_target.has_died:
+		$Timer.start(0.1)
+
+func _on_timer_timeout() -> void:
+	position = follow_target.position + displacement
+	position.x = clamp(position.x, x_min, x_max)
+	position.y = clamp(position.y, y_min, 9999)

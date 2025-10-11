@@ -314,6 +314,11 @@ transform = Transform3D(1.8809365, -0.2258353, 0.19967985, 0.27525273, 0.5183903
 [node name="Collider" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_kh4wh")
 
-[node name="RayCast3D" type="RayCast3D" parent="."]
+[node name="RayDown" type="RayCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.619816, 0)
 target_position = Vector3(0, -1000, 0)
+
+[node name="DeathTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="DeathTimer" to="." method="_on_death_timer_timeout"]
