@@ -1,12 +1,23 @@
 class_name Penguin
 extends CharacterBody3D
 
-@export var max_speed = 5.0
+@export var base_speed = 5.0
 @export var jump_velocity = 9.0
 @export var acceleration = 5.0
 @export var rotation_speed = 720.0
+@export var up_slope_speed_decrease = 1.0
+@export var down_slope_speed_increase = 5.0
+@export var down_slope_speed_increase_while_sliding = 10.0
 
-var target_rotation = 0
+var max_speed = 0
+var target_rotation_y = 0
+var target_rotation_z = 0
+var is_sliding = false
+var last_frame_position: Vector3
+var animation_blend = 0
+
+func _ready():
+	max_speed = base_speed
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -17,20 +28,57 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
 	
+	# Handle movement.
 	var direction = 0
 	if Input.is_action_pressed("move_left"):
 		direction = -1
 	if Input.is_action_pressed("move_right"):
 		direction = 1
 	
+	# Handle acceleration and setting target rotation.
 	if direction != 0:
 		velocity.x = move_toward(velocity.x, max_speed * direction, acceleration * delta)
-		target_rotation = 90 * direction
+		target_rotation_y = 90 * direction
 	else:
 		velocity.x = move_toward(velocity.x, 0, acceleration * delta)
 	
+	# Move the penguin!
 	move_and_slide()
-	$ModelContainer.rotation_degrees.y = move_toward($ModelContainer.rotation_degrees.y, target_rotation, rotation_speed * delta)
 	
-	var blend = velocity.x / max_speed
-	$ModelContainer/AnimationTree.set("parameters/blend_position", blend)
+	# Handle rotating the penguin.
+	$ModelContainer.rotation_degrees.y = move_toward($ModelContainer.rotation_degrees.y, target_rotation_y, rotation_speed * delta)
+	
+	# Manage sliding controls
+	if Input.is_action_just_pressed("slide"):
+		is_sliding = true
+	if Input.is_action_just_released("slide"):
+		is_sliding = false
+	
+	# Handle blending between idle, waddle, and slide animations.
+	if is_sliding:
+		animation_blend = move_toward(animation_blend, -1, 10.0 * delta)
+	else:
+		var target = (abs(velocity.x) / max_speed) * 2
+		animation_blend = move_toward(animation_blend, target, 5.0 * delta)
+	$ModelContainer/AnimationTree.set("parameters/blend_position", animation_blend)
+	
+	# Calculate dot product between surface and Vector3.Down
+	var normal = $RayCast3D.get_collision_normal()
+	var slope_angle_factor = abs(normal.dot(Vector3.DOWN))
+	var position_delta = position.y - last_frame_position.y
+	# Going down slope
+	var target_speed = base_speed
+	if (position_delta < 0):
+		target_speed = base_speed + down_slope_speed_increase * slope_angle_factor
+	# Going up slope
+	if (position_delta > 0):
+		target_speed = base_speed - up_slope_speed_decrease * slope_angle_factor
+	max_speed = move_toward(max_speed, target_speed, acceleration * delta)
+	
+	if is_sliding:
+		$ModelContainer.rotation_degrees.z = move_toward($ModelContainer.rotation_degrees.z, target_rotation_z, rotation_speed * delta)
+	else:
+		$ModelContainer.rotation_degrees.z = move_toward($ModelContainer.rotation_degrees.z, target_rotation_z, rotation_speed * delta)
+	
+	last_frame_position = position
+	
