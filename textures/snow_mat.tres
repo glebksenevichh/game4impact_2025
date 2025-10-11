@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://buqv78lt2vep8"]
+
+[ext_resource type="Texture2D" uid="uid://gxuyys1cyryv" path="res://textures/Snow010A_1K-PNG_Color.png" id="1_bcje4"]
+[ext_resource type="Texture2D" uid="uid://df0g6obgi2dnj" path="res://textures/Snow010A_1K-PNG_NormalGL.png" id="2_wo81q"]
+
+[resource]
+albedo_texture = ExtResource("1_bcje4")
+normal_enabled = true
+normal_texture = ExtResource("2_wo81q")

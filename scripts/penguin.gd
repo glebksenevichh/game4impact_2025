@@ -1,0 +1,118 @@
+class_name Penguin
+extends CharacterBody3D
+
+@export var base_speed = 5.0
+@export var jump_velocity = 9.0
+@export var acceleration = 5.0
+@export var rotation_speed = 720.0
+@export var up_slope_speed_decrease = 1.0
+@export var down_slope_speed_increase = 0
+@export var up_slope_speed_decrease_while_sliding = 20.0
+@export var down_slope_speed_increase_while_sliding = 20.0
+
+var max_speed = 0
+var target_rotation_y = 0
+var target_rotation_z = 0
+var is_sliding = false
+var last_frame_position: Vector3
+var animation_blend = 0
+var xform: Transform3D
+var has_landed = false
+var smooth_normal = Vector3.FORWARD
+
+func _ready():
+	$XRotator/AnimationPlayer.animation_finished.connect(_on_animation_finished)
+	max_speed = base_speed
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		has_landed = false
+		velocity += get_gravity() * 3 * delta
+	
+	# Handle jump.
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		$XRotator/AnimationTree.active = false
+		velocity.y = jump_velocity
+		$XRotator/AnimationPlayer.play("jump")
+	
+	# Handle movement.
+	var direction = 0
+	if Input.is_action_pressed("move_left"):
+		direction = -1
+	if Input.is_action_pressed("move_right"):
+		direction = 1
+	
+	# Handle acceleration and setting target rotation.
+	if direction != 0:
+		velocity.x = move_toward(velocity.x, max_speed * direction, acceleration * delta)
+		target_rotation_z = 180 * (direction + 1.0) / 2.0
+		target_rotation_y = 180 * (direction + 1.0) / 2.0
+	else:
+		velocity.x = move_toward(velocity.x, 0, acceleration * delta)
+	
+	# Move the penguin!
+	move_and_slide()
+	
+	# Manage sliding controls
+	if Input.is_action_just_pressed("slide"):
+		is_sliding = true
+	if Input.is_action_just_released("slide"):
+		is_sliding = false
+	
+	# Handle blending between idle, waddle, and slide animations.
+	if is_sliding:
+		animation_blend = move_toward(animation_blend, -1, 10.0 * delta)
+	else:
+		var target = (abs(velocity.x) / max_speed) * 2
+		animation_blend = move_toward(animation_blend, target, 5.0 * delta)
+	$XRotator/AnimationTree.set("parameters/blend_position", animation_blend)
+	
+	# Calculate dot product between surface and Vector3.Down
+	var normal = $RayCast3D.get_collision_normal()
+	var slope_angle_factor = normal.dot(Vector3.DOWN)
+	var position_delta = position.y - last_frame_position.y
+	# Going down slope
+	var target_speed = base_speed
+	if (position_delta < 0):
+		if is_sliding:
+			target_speed = base_speed + down_slope_speed_increase_while_sliding* abs(slope_angle_factor)
+		else:
+			target_speed = base_speed + down_slope_speed_increase * abs(slope_angle_factor)
+	# Going up slope
+	if (position_delta > 0):
+		if is_sliding:
+			target_speed = base_speed - up_slope_speed_decrease_while_sliding * abs(slope_angle_factor)
+		else:
+			target_speed = base_speed - up_slope_speed_decrease * abs(slope_angle_factor)
+	# Setting the max speed
+	max_speed = move_toward(max_speed, target_speed, acceleration * delta)
+	
+	if is_on_floor():
+		smooth_normal = smooth_normal.move_toward(normal, 5.0 * delta)
+		align_with_floor(smooth_normal)
+		$XRotator.global_transform = xform
+	
+	$XRotator/YRotator.rotation_degrees.y = move_toward($XRotator/YRotator.rotation_degrees.y, target_rotation_y, rotation_speed * delta)
+	
+	last_frame_position = position
+	
+	if is_on_floor():
+		if !has_landed:
+			$XRotator/AnimationTree.active = false
+			$XRotator/AnimationPlayer.play("land")
+			has_landed = true
+	
+
+func align_with_floor(floor_normal):
+	xform = $XRotator.global_transform
+	xform.basis.y = floor_normal
+	xform.basis.x = -xform.basis.z.cross(floor_normal)
+	xform.basis = xform.basis.orthonormalized()
+	
+
+func _on_animation_finished(anim_name: String):
+	if anim_name == "jump":
+		$XRotator/AnimationTree.active = true
+	if anim_name == "land":
+		$XRotator/AnimationTree.active = true
