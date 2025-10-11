@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://dhwib8jooba0f"]
+[gd_scene load_steps=8 format=3 uid="uid://dhwib8jooba0f"]
 
 [ext_resource type="Script" uid="uid://cnwxlbl64ictc" path="res://scripts/dialogue_controller.gd" id="1_bfpow"]
-[ext_resource type="Texture2D" uid="uid://cj004e68rq74y" path="res://textures/npc-proto.png" id="2_fyky8"]
+[ext_resource type="Texture2D" uid="uid://bbpbyxd0r1i5u" path="res://assets/birdPortraits/Pietre_Idle.png" id="2_led2e"]
 [ext_resource type="Texture2D" uid="uid://bw4rqoxy4k7i7" path="res://textures/speechbubble-proto.png" id="3_led2e"]
+[ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="3_vogiq"]
 [ext_resource type="FontFile" uid="uid://cbfii5cbgh04p" path="res://fonts/Monopack-Personal_Use.ttf" id="4_fyky8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_58f0t"]
@@ -24,13 +25,14 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -768.0
-offset_top = -1024.0
+offset_left = -433.0
+offset_top = -475.0
+offset_right = 88.0
+offset_bottom = -109.0
 grow_horizontal = 0
 grow_vertical = 0
-scale = Vector2(0.5, 0.5)
-pivot_offset = Vector2(768, 1024)
-texture = ExtResource("2_fyky8")
+pivot_offset = Vector2(521, 366)
+texture = ExtResource("2_led2e")
 expand_mode = 5
 stretch_mode = 4
 
@@ -38,12 +40,13 @@ stretch_mode = 4
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -1024.0
-offset_right = 768.0
+offset_left = -27.0
+offset_top = -493.0
+offset_right = 494.0
+offset_bottom = -127.0
 grow_vertical = 0
-scale = Vector2(0.5, 0.5)
-pivot_offset = Vector2(0, 1024)
-texture = ExtResource("2_fyky8")
+pivot_offset = Vector2(0, 366)
+texture = ExtResource("3_vogiq")
 flip_h = true
 
 [node name="SpeechBubble" type="TextureRect" parent="."]
