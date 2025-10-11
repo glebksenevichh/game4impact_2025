@@ -1,6 +1,10 @@
 [gd_scene load_steps=15 format=3 uid="uid://dd06k8eebp42d"]
 
+<<<<<<< Updated upstream
 [ext_resource type="Shader" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
+=======
+[ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
+>>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="2_hpxl2"]
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="3_fem2g"]

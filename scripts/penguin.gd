@@ -2,6 +2,7 @@ class_name Penguin
 extends CharacterBody3D
 
 @export var base_speed = 5.0
+@export var airbone_speed_increase = 5.0
 @export var jump_velocity = 9.0
 @export var acceleration = 5.0
 @export var rotation_speed = 720.0
@@ -60,9 +61,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, acceleration * delta)
 	
-	# Move the penguin!
-	move_and_slide()
-	
 	# Manage sliding controls
 	if Input.is_action_just_pressed("slide"):
 		if is_on_floor():
@@ -82,8 +80,11 @@ func _physics_process(delta: float) -> void:
 	var normal = $RayDown.get_collision_normal()
 	var slope_angle_factor = normal.dot(Vector3.DOWN)
 	var position_delta = position.y - last_frame_position.y
-	# Going down slope
+	
+	# Speed increase while mid-air
 	var target_speed = base_speed
+	
+	# Going down slope
 	if (position_delta < 0):
 		if is_sliding:
 			target_speed = base_speed + down_slope_speed_increase_while_sliding* abs(slope_angle_factor)
@@ -95,6 +96,10 @@ func _physics_process(delta: float) -> void:
 			target_speed = base_speed - up_slope_speed_decrease_while_sliding * abs(slope_angle_factor)
 		else:
 			target_speed = base_speed - up_slope_speed_decrease * abs(slope_angle_factor)
+	
+	if !is_on_floor():
+		target_speed += airbone_speed_increase
+	
 	# Setting the max speed
 	max_speed = move_toward(max_speed, target_speed, acceleration * delta)
 	
@@ -120,7 +125,9 @@ func _physics_process(delta: float) -> void:
 	if position.y < water_level:
 		var new_splash = splash.instantiate()
 		new_splash.position = Vector3(position.x, water_level, position.z)
-		
+	
+	# Move the penguin!
+	move_and_slide()
 	
 
 func align_with_floor(floor_normal):
