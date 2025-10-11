@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0srx6p6840md"]
+
+[ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_c13y7"]
+
+[node name="Tutorial" type="Node3D"]
+
+[node name="Penguin" parent="." instance=ExtResource("1_c13y7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.168362, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(12.081314, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+use_collision = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]

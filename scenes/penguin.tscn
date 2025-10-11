@@ -1,0 +1,119 @@
+[gd_scene load_steps=11 format=3 uid="uid://dxyuw3f7af8a1"]
+
+[ext_resource type="PackedScene" uid="uid://bg2clfrpasm6i" path="res://assets/penguin/low_poly_emperor_penguin.glb" id="1_ghsx3"]
+[ext_resource type="Script" uid="uid://bw0domfs1qnra" path="res://scripts/penguin.gd" id="1_o7lby"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o7lby"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b6iir"]
+animation = &"waddle"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_lfb5m"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_o7lby")
+blend_point_0/pos = -1.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_b6iir")
+blend_point_1/pos = 1.0
+
+[sub_resource type="Animation" id="Animation_o7lby"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ModelContainer/Model:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ModelContainer/Model:rotation:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ModelContainer/Model:rotation:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ModelContainer/Model:rotation:z")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_b6iir"]
+resource_name = "waddle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ModelContainer/Model:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.10471976, 0.13962634), Vector3(0, -0.10471976, -0.13962634), Vector3(0, 0.10471976, 0.13962634)]
+}
+
+[sub_resource type="Animation" id="Animation_lfb5m"]
+resource_name = "idle"
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b6iir"]
+_data = {
+&"RESET": SubResource("Animation_o7lby"),
+&"idle": SubResource("Animation_lfb5m"),
+&"waddle": SubResource("Animation_b6iir")
+}
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kh4wh"]
+
+[node name="Penguin" type="CharacterBody3D"]
+script = ExtResource("1_o7lby")
+
+[node name="ModelContainer" type="Node3D" parent="."]
+
+[node name="Model" parent="ModelContainer" instance=ExtResource("1_ghsx3")]
+transform = Transform3D(1.9099997, 0, 0, 0, 1.9099997, 0, 0, 0, 1.91, 0, -0.99481297, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="ModelContainer"]
+root_node = NodePath("../..")
+tree_root = SubResource("AnimationNodeBlendSpace1D_lfb5m")
+anim_player = NodePath("../AnimationPlayer")
+parameters/blend_position = 0.11068702
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ModelContainer"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_b6iir")
+}
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_kh4wh")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.55182)
