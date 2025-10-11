@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://5c4lhwmlg4bv"
-path="res://.godot/imported/SnowHalfSlope.glb-86622fdf9ca58b2f7136d6a80adbd147.scn"
+uid="uid://cn5a7ruob7d3d"
+path="res://.godot/imported/low_poly_bird_animated.glb-8fa3b4ff67c6904b7aa4c89b31e2cfcd.scn"
 
 [deps]
 
-source_file="res://assets/SnowHalfSlope.glb"
-dest_files=["res://.godot/imported/SnowHalfSlope.glb-86622fdf9ca58b2f7136d6a80adbd147.scn"]
+source_file="res://assets/low_poly_bird_animated.glb"
+dest_files=["res://.godot/imported/low_poly_bird_animated.glb-8fa3b4ff67c6904b7aa4c89b31e2cfcd.scn"]
 
 [params]
 
