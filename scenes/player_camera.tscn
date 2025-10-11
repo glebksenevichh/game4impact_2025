@@ -1,10 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://dh21xcov0kon6"]
+[gd_scene load_steps=2 format=3 uid="uid://ku72w8txyww1"]
 
 [ext_resource type="Script" uid="uid://ppuoth01e5eh" path="res://scripts/camera_follow.gd" id="1_7pa0d"]
 
-[node name="Camera3D" type="Camera3D" node_paths=PackedStringArray("follow_target")]
+[node name="Camera3D" type="Camera3D"]
 script = ExtResource("1_7pa0d")
-follow_target = NodePath("")
 x_min = 8.0
 x_max = 38.0
 y_min = 0.5
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

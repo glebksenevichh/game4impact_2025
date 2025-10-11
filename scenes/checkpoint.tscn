@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgkox4wpnckkt"]
+
+[ext_resource type="Script" uid="uid://btso0uputf2cr" path="res://scripts/checkpoint.gd" id="1_yyywg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_31kg2"]
+
+[node name="Checkpoint" type="Area3D"]
+transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 0, 0, 0)
+script = ExtResource("1_yyywg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_31kg2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
