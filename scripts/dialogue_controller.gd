@@ -1,11 +1,12 @@
 extends CanvasLayer
-@onready var label = $SpeechBubbleSprite/DialogueLabel
+@onready var dialogue_label = $SpeechBubble/DialogueLabel
+@onready var name_label = $SpeechBubble/NameLabel
 @export var text_speed: float = 0.05
 @export var line_pause: float = 1.5
 var lines: Array = []
 var current_index: int = 0
 var char_index: int = 0
-var timer: float = 0.0
+var timer: float = 0.0	
 var is_typing: bool = false
 
 func _ready():
@@ -15,7 +16,8 @@ func _process(delta):
 	if lines.is_empty():
 		return
 	
-	var current_text = lines[current_index]
+	var current_text = lines[current_index]["text"]
+	name_label.text = lines[current_index]["name"] + ":"
 	
 	if char_index < current_text.length():
 		is_typing = true
@@ -23,7 +25,7 @@ func _process(delta):
 		if timer >= text_speed:
 			timer = 0.0
 			char_index += 1
-			label.text = current_text.substr(0, char_index)
+			dialogue_label.text = current_text.substr(0, char_index)
 	
 	elif timer < line_pause:
 		is_typing = false
@@ -41,8 +43,9 @@ func _input(event):
 	if event.is_action_pressed("ui_accept") and not lines.is_empty():
 		if is_typing:
 			# Complete the current line instantly
-			label.text = lines[current_index]
-			char_index = lines[current_index].length()
+			dialogue_label.text = lines[current_index]["text"]
+			name_label.text = lines[current_index]["name"]
+			char_index = lines[current_index]["text"].length()
 			timer = 0.0
 		else:
 			# Move to next line
