@@ -16,6 +16,7 @@ var target_rotation_z = 0
 var is_sliding = false
 var last_frame_position: Vector3
 var animation_blend = 0
+var xform: Transform3D
 
 func _ready():
 	max_speed = base_speed
@@ -40,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	if direction != 0:
 		velocity.x = move_toward(velocity.x, max_speed * direction, acceleration * delta)
 		target_rotation_z = 180 * (direction + 1.0) / 2.0
-		target_rotation_y = 90 * direction
+		target_rotation_y = 180 * (direction + 1.0) / 2.0
 	else:
 		velocity.x = move_toward(velocity.x, 0, acceleration * delta)
 	
@@ -59,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		var target = (abs(velocity.x) / max_speed) * 2
 		animation_blend = move_toward(animation_blend, target, 5.0 * delta)
-	$ModelContainer/AnimationTree.set("parameters/blend_position", animation_blend)
+	$XRotator/AnimationTree.set("parameters/blend_position", animation_blend)
 	
 	# Calculate dot product between surface and Vector3.Down
 	var normal = $RayCast3D.get_collision_normal()
@@ -81,12 +82,17 @@ func _physics_process(delta: float) -> void:
 	# Setting the max speed
 	max_speed = move_toward(max_speed, target_speed, acceleration * delta)
 	
-	if is_sliding:
-		$ModelContainer.rotation_degrees.x = move_toward($ModelContainer.rotation_degrees.x, ((1 + slope_angle_factor) * 180) * sign(normal.x), 60.0 * delta)
-	else:
-		$ModelContainer.rotation_degrees.x = move_toward($ModelContainer.rotation_degrees.x, 0, rotation_speed * delta)
+	align_with_floor(normal)
+	$XRotator.global_transform = xform
 	
-	$ModelContainer.rotation_degrees.y = move_toward($ModelContainer.rotation_degrees.y, target_rotation_y, rotation_speed * delta)
+	$XRotator/YRotator.rotation_degrees.y = move_toward($XRotator/YRotator.rotation_degrees.y, target_rotation_y, rotation_speed * delta)
 	
 	last_frame_position = position
+	
+
+func align_with_floor(floor_normal):
+	xform = $XRotator.global_transform
+	xform.basis.y = floor_normal
+	xform.basis.x = -xform.basis.z.cross(floor_normal)
+	xform.basis = xform.basis.orthonormalized()
 	

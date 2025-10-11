@@ -8,7 +8,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ModelContainer/Model:rotation")
+tracks/0/path = NodePath("XRotator/YRotator/Model:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -20,7 +20,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ModelContainer/Model:position")
+tracks/1/path = NodePath("XRotator/YRotator/Model:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -36,7 +36,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ModelContainer/Model:position")
+tracks/0/path = NodePath("XRotator/YRotator/Model:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -48,7 +48,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ModelContainer/Model:rotation")
+tracks/1/path = NodePath("XRotator/YRotator/Model:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -64,7 +64,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ModelContainer/Model:rotation")
+tracks/0/path = NodePath("XRotator/YRotator/Model:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -76,7 +76,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ModelContainer/Model:position")
+tracks/1/path = NodePath("XRotator/YRotator/Model:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -93,7 +93,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ModelContainer/Model:rotation")
+tracks/0/path = NodePath("XRotator/YRotator/Model:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -105,7 +105,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ModelContainer/Model:position")
+tracks/1/path = NodePath("XRotator/YRotator/Model:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -150,28 +150,30 @@ floor_max_angle = 1.2287118
 floor_snap_length = 0.2
 script = ExtResource("1_o7lby")
 
-[node name="ModelContainer" type="Node3D" parent="."]
+[node name="XRotator" type="Node3D" parent="."]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="ModelContainer"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="XRotator"]
 root_node = NodePath("../..")
 libraries = {
 &"": SubResource("AnimationLibrary_b6iir")
 }
 
-[node name="AnimationTree" type="AnimationTree" parent="ModelContainer"]
+[node name="AnimationTree" type="AnimationTree" parent="XRotator"]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeBlendSpace1D_lfb5m")
 anim_player = NodePath("../AnimationPlayer")
 parameters/blend_position = -0.0008190274
 
-[node name="Model" parent="ModelContainer" instance=ExtResource("1_ghsx3")]
-transform = Transform3D(1.8810503, -0.26436424, 0.19964923, 0.2752694, 0.60683113, -1.7899946, 0.18432324, 1.7916379, 0.6357337, 0, -0.9355228, -0.8190577)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelContainer"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XRotator"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_o7lby")
+
+[node name="YRotator" type="Node3D" parent="XRotator"]
+
+[node name="Model" parent="XRotator/YRotator" instance=ExtResource("1_ghsx3")]
+transform = Transform3D(1.8810503, -0.26436427, 0.19964921, 0.2752694, 0.60683113, -1.7899945, 0.18432324, 1.791638, 0.63573366, 0, -0.9355228, -0.8190577)
 
 [node name="Collider" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_kh4wh")
@@ -180,5 +182,5 @@ shape = SubResource("CapsuleShape3D_kh4wh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.939051)
 
 [node name="RayCast3D" type="RayCast3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8392053, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.619816, 0)
 target_position = Vector3(0, -1000, 0)
