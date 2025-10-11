@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dxyuw3f7af8a1"]
+[gd_scene load_steps=16 format=3 uid="uid://dxyuw3f7af8a1"]
 
 [ext_resource type="PackedScene" uid="uid://bg2clfrpasm6i" path="res://assets/penguin/low_poly_emperor_penguin.glb" id="1_ghsx3"]
 [ext_resource type="Script" uid="uid://bw0domfs1qnra" path="res://scripts/penguin.gd" id="1_o7lby"]
@@ -29,6 +29,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, -0.9355228, -0.8190577)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("XRotator/YRotator/Model:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.909884, 1.6316326, 1.9102924)]
+}
 
 [sub_resource type="Animation" id="Animation_lfb5m"]
 resource_name = "idle"
@@ -57,6 +69,100 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("XRotator/YRotator/Model:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.91, 1.91, 1.91)]
+}
+
+[sub_resource type="Animation" id="Animation_aljst"]
+resource_name = "jump"
+length = 3.0
+step = 0.0168
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("XRotator/YRotator/Model:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1.91, 1.91, 1.91), Vector3(1.9098437, 1.5339682, 1.910396), Vector3(1.91, 2.394, 1.91)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("XRotator/YRotator/Model:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("XRotator/YRotator/Model:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0fc08"]
+resource_name = "land"
+length = 0.2
+step = 0.0168
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("XRotator/YRotator/Model:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1.91, 1.91, 1.91), Vector3(1.909884, 1.6316326, 1.9102924), Vector3(1.91, 1.91, 1.91)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("XRotator/YRotator/Model:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("XRotator/YRotator/Model:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_o7lby"]
 resource_name = "slide"
@@ -84,6 +190,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0, 0, -0.819), Vector3(0, 0, -0.819)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("XRotator/YRotator/Model:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.91, 1.91, 1.91)]
 }
 
 [sub_resource type="Animation" id="Animation_b6iir"]
@@ -114,11 +232,25 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("XRotator/YRotator/Model:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.91, 1.91, 1.91)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_b6iir"]
 _data = {
 &"RESET": SubResource("Animation_52wv8"),
 &"idle": SubResource("Animation_lfb5m"),
+&"jump": SubResource("Animation_aljst"),
+&"land": SubResource("Animation_0fc08"),
 &"slide": SubResource("Animation_o7lby"),
 &"waddle": SubResource("Animation_b6iir")
 }
@@ -149,6 +281,7 @@ value_label = "blend"
 floor_max_angle = 1.2287118
 floor_snap_length = 0.2
 script = ExtResource("1_o7lby")
+jump_velocity = 18.0
 
 [node name="XRotator" type="Node3D" parent="."]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1, 0)
@@ -163,7 +296,7 @@ libraries = {
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeBlendSpace1D_lfb5m")
 anim_player = NodePath("../AnimationPlayer")
-parameters/blend_position = -0.0008190274
+parameters/blend_position = 1.0034573
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XRotator"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -173,7 +306,7 @@ mesh = SubResource("CapsuleMesh_o7lby")
 [node name="YRotator" type="Node3D" parent="XRotator"]
 
 [node name="Model" parent="XRotator/YRotator" instance=ExtResource("1_ghsx3")]
-transform = Transform3D(1.8810503, -0.26436427, 0.19964921, 0.2752694, 0.60683113, -1.7899945, 0.18432324, 1.791638, 0.63573366, 0, -0.9355228, -0.8190577)
+transform = Transform3D(1.8809365, -0.2258353, 0.19967985, 0.27525273, 0.51839036, -1.7902691, 0.18431208, 1.530521, 0.63583124, 0, -0.9355228, -0.8190577)
 
 [node name="Collider" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_kh4wh")

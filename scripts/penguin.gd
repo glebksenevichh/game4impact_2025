@@ -17,18 +17,23 @@ var is_sliding = false
 var last_frame_position: Vector3
 var animation_blend = 0
 var xform: Transform3D
+var has_landed = false
 
 func _ready():
+	$XRotator/AnimationPlayer.animation_finished.connect(_on_animation_finished)
 	max_speed = base_speed
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		has_landed = false
+		velocity += get_gravity() * 3 * delta
 	
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
+		$XRotator/AnimationTree.active = false
 		velocity.y = jump_velocity
+		$XRotator/AnimationPlayer.play("jump")
 	
 	# Handle movement.
 	var direction = 0
@@ -89,6 +94,12 @@ func _physics_process(delta: float) -> void:
 	
 	last_frame_position = position
 	
+	if is_on_floor():
+		if !has_landed:
+			$XRotator/AnimationTree.active = false
+			$XRotator/AnimationPlayer.play("land")
+			has_landed = true
+	
 
 func align_with_floor(floor_normal):
 	xform = $XRotator.global_transform
@@ -96,3 +107,9 @@ func align_with_floor(floor_normal):
 	xform.basis.x = -xform.basis.z.cross(floor_normal)
 	xform.basis = xform.basis.orthonormalized()
 	
+
+func _on_animation_finished(anim_name: String):
+	if anim_name == "jump":
+		$XRotator/AnimationTree.active = true
+	if anim_name == "land":
+		$XRotator/AnimationTree.active = true
