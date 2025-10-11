@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bnpa5b1oag1im"]
+
+[ext_resource type="Script" uid="uid://cmtoyd00y3d35" path="res://scenes/dialogue_test.gd" id="1_se20b"]
+[ext_resource type="PackedScene" uid="uid://dhwib8jooba0f" path="res://scenes/dialogue.tscn" id="2_86saq"]
+
+[node name="dialogue_test" type="Node3D"]
+script = ExtResource("1_se20b")
+
+[node name="DialogueController" parent="." instance=ExtResource("2_86saq")]

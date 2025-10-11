@@ -2,7 +2,7 @@ extends CanvasLayer
 @onready var dialogue_label = $SpeechBubble/DialogueLabel
 @onready var name_label = $SpeechBubble/NameLabel
 @export var text_speed: float = 0.05
-@export var line_pause: float = 1.5
+@export var line_pause: float = 2
 var lines: Array = []
 var current_index: int = 0
 var char_index: int = 0
@@ -22,7 +22,12 @@ func _process(delta):
 	if char_index < current_text.length():
 		is_typing = true
 		timer += delta
-		if timer >= text_speed:
+		
+		# Variable speed based on character
+		var current_char = current_text[char_index - 1] if char_index > 0 else ""
+		var char_speed = get_char_speed(current_char)
+		
+		if timer >= char_speed:
 			timer = 0.0
 			char_index += 1
 			dialogue_label.text = current_text.substr(0, char_index)
@@ -38,6 +43,19 @@ func _process(delta):
 		else:
 			char_index = 0
 			timer = 0.0
+
+func get_char_speed(character: String) -> float:
+	match character:
+		".", "!", "?":
+			return text_speed * 8  # Long pause
+		",", ";", ":":
+			return text_speed * 3  # Medium pause
+		"-":
+			return text_speed * 2  # Short pause
+		" ":
+			return text_speed * 0.5  # Slightly faster
+		_:
+			return text_speed
 
 func _input(event):
 	if event.is_action_pressed("ui_accept") and not lines.is_empty():
