@@ -1,0 +1,72 @@
+[gd_scene load_steps=11 format=3 uid="uid://cl5fw3go78ldb"]
+
+[ext_resource type="Texture2D" uid="uid://dqq8f6hvhsm3f" path="res://textures/snow/Snow010A_1K-PNG_Color.png" id="1_turh8"]
+[ext_resource type="Texture2D" uid="uid://dfm5522cmuh0l" path="res://textures/snow/Snow010A_1K-PNG_NormalGL.png" id="2_hdgjd"]
+[ext_resource type="Texture2D" uid="uid://dbunrm77s0gti" path="res://textures/ice/Ice003_1K-PNG_Color.png" id="3_jentg"]
+[ext_resource type="Texture2D" uid="uid://dm22orxffhtcw" path="res://textures/ice/Ice003_1K-PNG_NormalGL.png" id="4_s4vhc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5jejg"]
+albedo_texture = ExtResource("1_turh8")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.1
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("2_hdgjd")
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_jtjjp"]
+lightmap_size_hint = Vector2i(9, 13)
+material = SubResource("StandardMaterial3D_5jejg")
+add_uv2 = true
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_t36hm"]
+data = PackedVector3Array(-0.25, 0.25, 0.25, 0.25, 0.25, 0.25, -0.25, -0.25, 0.25, 0.25, 0.25, 0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, 0.25, 0.25, -0.25, -0.25, 0.25, -0.25, 0.25, -0.25, -0.25, -0.25, 0.25, -0.25, -0.25, -0.25, -0.25, 0.25, -0.25, -0.25, 0.25, 0.25, 0.25, 0.25, 0.25, -0.25, 0.25, -0.25, 0.25, 0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, -0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, 0.25, -0.25, -0.25, -0.25, -0.25, 0.25, 0.25, -0.25, -0.25, 0.25, -0.25, -0.25, -0.25, 0.25, 0.25, 0.25, -0.25, 0.25, 0.25, 0.25, 0.25, -0.25, -0.25, 0.25, 0.25, -0.25, 0.25, -0.25, 0.25, 0.25, -0.25, -0.25, -0.25, 0.25, 0.25, -0.25, 0.25, -0.25, -0.25, -0.25, 0.25, -0.25, 0.25, 0.25, -0.25, -0.25, -0.25, -0.25, -0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t36hm"]
+albedo_color = Color(0.8458477, 0.91737705, 0.99768287, 1)
+albedo_texture = ExtResource("3_jentg")
+emission_energy_multiplier = 0.1
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("4_s4vhc")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_t36hm"]
+lightmap_size_hint = Vector2i(9, 13)
+material = SubResource("StandardMaterial3D_t36hm")
+add_uv2 = true
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_uvvw6"]
+data = PackedVector3Array(-0.25, 0.25, 0.25, 0.25, 0.25, 0.25, -0.25, -0.25, 0.25, 0.25, 0.25, 0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, 0.25, 0.25, -0.25, -0.25, 0.25, -0.25, 0.25, -0.25, -0.25, -0.25, 0.25, -0.25, -0.25, -0.25, -0.25, 0.25, -0.25, -0.25, 0.25, 0.25, 0.25, 0.25, 0.25, -0.25, 0.25, -0.25, 0.25, 0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, -0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, 0.25, -0.25, -0.25, -0.25, -0.25, 0.25, 0.25, -0.25, -0.25, 0.25, -0.25, -0.25, -0.25, 0.25, 0.25, 0.25, -0.25, 0.25, 0.25, 0.25, 0.25, -0.25, -0.25, 0.25, 0.25, -0.25, 0.25, -0.25, 0.25, 0.25, -0.25, -0.25, -0.25, 0.25, 0.25, -0.25, 0.25, -0.25, -0.25, -0.25, 0.25, -0.25, 0.25, 0.25, -0.25, -0.25, -0.25, -0.25, -0.25)
+
+[node name="Tileset" type="Node3D"]
+
+[node name="snow" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_jtjjp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="snow"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="snow/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_t36hm")
+
+[node name="ice" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+mesh = SubResource("BoxMesh_t36hm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ice"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ice/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_uvvw6")
+
+[node name="rounded_cube" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73710155, 0, -2.8914876)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+operation = 1
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.1727972)
