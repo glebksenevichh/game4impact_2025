@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://uwolqqwnc563"]
+
+[ext_resource type="Texture2D" uid="uid://dfm5522cmuh0l" path="res://textures/snow/Snow010A_1K-PNG_NormalGL.png" id="1_vajji"]
+
+[resource]
+albedo_color = Color(0.39256206, 0.39256206, 0.39256206, 1)
+normal_enabled = true
+normal_scale = 2.32
+normal_texture = ExtResource("1_vajji")

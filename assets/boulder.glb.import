@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cn5a7ruob7d3d"
-path="res://.godot/imported/low_poly_bird_animated.glb-8fa3b4ff67c6904b7aa4c89b31e2cfcd.scn"
+uid="uid://ban5x7a2sxxhd"
+path="res://.godot/imported/boulder.glb-1f7f8a9a540b41ce26885500943f9215.scn"
 
 [deps]
 
-source_file="res://assets/low_poly_bird_animated.glb"
-dest_files=["res://.godot/imported/low_poly_bird_animated.glb-8fa3b4ff67c6904b7aa4c89b31e2cfcd.scn"]
+source_file="res://assets/boulder.glb"
+dest_files=["res://.godot/imported/boulder.glb-1f7f8a9a540b41ce26885500943f9215.scn"]
 
 [params]
 

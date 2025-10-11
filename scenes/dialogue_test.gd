@@ -28,7 +28,7 @@ func _ready():
 		},
 		{
 			"name": "Me",
-			"text": " an island? > how far north?"
+			"text": " an island? how far north?"
 		},
 		{
 			"name": "Pietre",

@@ -1,7 +1,7 @@
 extends CanvasLayer
 
-@onready var dialogue_label = $SpeechBubble/DialogueLabel
-@onready var name_label = $SpeechBubble/NameLabel
+@onready var dialogue_label = $Control/DialogueLabel
+@onready var name_label = $Control/NameLabel
 @onready var player_portrait = $Player
 @onready var npc_portrait = $NPC
 
