@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="1_8ho6b"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_c13y7"]
 [ext_resource type="Script" uid="uid://ppuoth01e5eh" path="res://scripts/camera_follow.gd" id="3_ph3nu"]
-[ext_resource type="PackedScene" uid="uid://dhavo5grwbwwj" path="res://scenes/shark_obstacle.tscn" id="4_4kmhl"]
+[ext_resource type="PackedScene" uid="uid://c0ev4nelxdyio" path="res://scenes/ice_breakable.tscn" id="4_4kmhl"]
 
 [node name="Tutorial" type="Node3D"]
 
@@ -39,6 +39,7 @@ use_collision = true
 size = Vector3(1.5888672, 3.3393555, 1)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.19952191, 0.85596234, -0.4769901, 0, 0.48677754, 0.873526, 0.9798934, -0.17428757, 0.09712279, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("follow_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.754619, 10.445023)
@@ -48,5 +49,5 @@ x_min = 8.0
 x_max = 38.0
 y_min = 0.5
 
-[node name="SharkObstacle" parent="." instance=ExtResource("4_4kmhl")]
-transform = Transform3D(0.15, 0, 0, 0, -6.5567085e-09, 0.15, 0, -0.15, -6.5567085e-09, 19.110298, -2.8312602, -0.15790844)
+[node name="ice break" parent="." instance=ExtResource("4_4kmhl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.47418, 0, 0)
