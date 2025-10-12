@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhxvjcdb1ibaa"]
+
+[ext_resource type="PackedScene" uid="uid://cn5a7ruob7d3d" path="res://assets/low_poly_bird_animated.glb" id="1_kqhkv"]
+[ext_resource type="Script" uid="uid://6skalcxh4tnl" path="res://scripts/bird.gd" id="2_3po83"]
+
+[node name="Bird" instance=ExtResource("1_kqhkv")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+script = ExtResource("2_3po83")
+
+[node name="Timer" type="Timer" parent="." index="3"]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

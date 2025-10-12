@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crpukrjpy50nj"
-path.s3tc="res://.godot/imported/low_poly_bird_animated_0.jpg-ff4fe29995551a4a8da535b30614887e.s3tc.ctex"
+uid="uid://bwlwb85dib06v"
+path.s3tc="res://.godot/imported/low_poly_bird_animated_Image_0.jpg-aaa52d85e92dcc3ca7532cd79aec976b.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "6183a56ca1eff40b2a520a9da9648da6"
+}
 
 [deps]
 
-source_file="res://assets/low_poly_bird_animated_0.jpg"
-dest_files=["res://.godot/imported/low_poly_bird_animated_0.jpg-ff4fe29995551a4a8da535b30614887e.s3tc.ctex"]
+source_file="res://assets/low_poly_bird_animated_Image_0.jpg"
+dest_files=["res://.godot/imported/low_poly_bird_animated_Image_0.jpg-aaa52d85e92dcc3ca7532cd79aec976b.s3tc.ctex"]
 
 [params]
 
