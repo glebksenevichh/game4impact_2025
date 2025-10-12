@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=60 format=4 uid="uid://bl2s54iciqsg3"]
 
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
@@ -22,9 +22,11 @@
 [ext_resource type="PackedScene" uid="uid://dhavo5grwbwwj" path="res://scenes/shark_obstacle.tscn" id="19_6nivd"]
 [ext_resource type="PackedScene" uid="uid://bgkox4wpnckkt" path="res://scenes/checkpoint.tscn" id="20_al56o"]
 [ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="21_siio1"]
+[ext_resource type="Script" uid="uid://dquovltkfunqb" path="res://scenes/ending_controller.gd" id="22_7sk5s"]
 [ext_resource type="PackedScene" uid="uid://bj26qjc0p2v7t" path="res://assets/penguin/sackless_penguin.glb" id="23_ndwfr"]
 [ext_resource type="Texture2D" uid="uid://cd2wo0o08xnci" path="res://assets/penguin/Penguins_Talk.png" id="23_sjhni"]
 [ext_resource type="Script" path="res://scripts/cam_speed_change.gd" id="24_nc5r2"]
+[ext_resource type="Script" uid="uid://dqcxndey1sapm" path="res://scripts/camera_follow_trigger.gd" id="27_cssx7"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(200, 220)
@@ -500,10 +502,13 @@ size = Vector3(1, 13.839172, 22.89566)
 [sub_resource type="BoxShape3D" id="BoxShape3D_sjhni"]
 size = Vector3(3.4697266, 14.680176, 19.664185)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_1irq3"]
+size = Vector3(4.425293, 12.110809, 12.177307)
+
 [node name="root" type="Node3D"]
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("1_u2c82")]
-transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 2.4145508, 5.5558205, 10.000004)
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 2.513012, 4.984672, 10.000004)
 follow_target = NodePath("../Penguin")
 follow_speed = 15.0
 x_max = 485.705
@@ -522,8 +527,9 @@ environment = SubResource("Environment_mx8sn")
 transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, -12.928633, 24.717098, 10.502985)
 
 [node name="Penguin" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("1_v3uhd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43798828, 2.8760986, -1.8757396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33952713, 2.3049502, -1.8757396)
 collision_layer = 3
+floor_snap_length = 0.5
 jump_velocity = 15.0
 acceleration = 14.0
 down_slope_speed_increase_while_sliding = 80.0
@@ -1080,6 +1086,7 @@ time_interval = 0.75
 
 [node name="ending" type="Node3D" parent="."]
 transform = Transform3D(-0.09040685, 0, -12.666718, 0, 0.749, 0, 10.359606, 0, -0.110540695, 481.12656, 0.034362793, 0)
+script = ExtResource("22_7sk5s")
 
 [node name="ending_dialogue" type="Node3D" parent="ending"]
 transform = Transform3D(-0.00084232906, 0, 0.096521415, 0, 1.3351134, 0, -0.07894104, 0, -0.0006889075, 0, 0, 0)
@@ -1237,6 +1244,15 @@ cam = NodePath("../Camera3D")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2348633, 6.840088, 6.5322876)
 shape = SubResource("BoxShape3D_sjhni")
 
+[node name="CameraFollowTrigger" type="Area3D" parent="." node_paths=PackedStringArray("cam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.42407, 44.138924, 0)
+script = ExtResource("27_cssx7")
+cam = NodePath("../Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraFollowTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7126465, 4.11882, -2.6695862)
+shape = SubResource("BoxShape3D_1irq3")
+
 [connection signal="jumped" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_jumped"]
 [connection signal="sliding_finished" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_sliding_finished"]
 [connection signal="sliding_started" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_sliding_started"]
@@ -1246,6 +1262,8 @@ shape = SubResource("BoxShape3D_sjhni")
 [connection signal="dialogue_finished" from="Sally/DialogueController" to="Sally" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="Sally/EntryArea" to="Sally" method="_on_entry_area_body_entered"]
 [connection signal="timeout" from="Bird/Timer" to="Bird" method="_on_timer_timeout"]
+[connection signal="dialoguefinished2" from="ending/ending_dialogue" to="ending" method="_on_dialogue_controller_dialogue_finished"]
 [connection signal="dialogue_finished" from="ending/ending_dialogue/DialogueController" to="ending/ending_dialogue" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="ending/ending_dialogue/Area3D" to="ending/ending_dialogue" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="CamSpeedChange" to="CamSpeedChange" method="_on_body_entered"]
+[connection signal="body_entered" from="CameraFollowTrigger" to="CameraFollowTrigger" method="_on_body_entered"]

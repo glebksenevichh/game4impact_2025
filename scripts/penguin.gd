@@ -34,14 +34,19 @@ var checkpoint_position: Vector3
 var has_died = false
 var was_walking = false 
 var was_sliding = false
+var z_pos
 
 func _ready():
+	z_pos = position.z
 	checkpoint_position = position
 	$XRotator/AnimationPlayer.animation_finished.connect(_on_animation_finished)
 	max_speed = base_speed
 	splash = preload("res://scenes/splash.tscn")
 
 func _physics_process(delta: float) -> void:
+	# Set to correct Z
+	position.z = z_pos
+	
 	# Add the gravity.
 	if not is_on_floor():
 		has_landed = false

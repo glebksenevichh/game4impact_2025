@@ -1,5 +1,6 @@
 extends Node3D
 var entered: bool = false
+signal dialoguefinished2
 var dialogue = [
 		{
 	"name": "Penguins",
@@ -58,7 +59,8 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		$DialogueController.start(dialogue)
 
 
-
-
 func _on_dialogue_finished() -> void:
 	get_tree().paused = false
+	dialoguefinished2.emit()
+	
+	
