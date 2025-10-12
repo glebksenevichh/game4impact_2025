@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=54 format=4 uid="uid://bl2s54iciqsg3"]
 
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
@@ -18,10 +18,11 @@
 [ext_resource type="Script" uid="uid://6skalcxh4tnl" path="res://scripts/bird.gd" id="16_0e4v7"]
 [ext_resource type="Texture2D" uid="uid://bwlwb85dib06v" path="res://assets/low_poly_bird_animated_Image_0.jpg" id="17_6nivd"]
 [ext_resource type="Texture2D" uid="uid://b1qpxi6go41sh" path="res://assets/low_poly_bird_animated_Image_1.jpg" id="18_al56o"]
-[ext_resource type="PackedScene" path="res://scenes/shark_obstacle.tscn" id="19_6nivd"]
+[ext_resource type="PackedScene" uid="uid://dhavo5grwbwwj" path="res://scenes/shark_obstacle.tscn" id="19_6nivd"]
 [ext_resource type="PackedScene" uid="uid://bgkox4wpnckkt" path="res://scenes/checkpoint.tscn" id="20_al56o"]
 [ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="21_siio1"]
 [ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_ndwfr"]
+[ext_resource type="PackedScene" uid="uid://dh6fgyouqnoig" path="res://assets/penguin/sackless_penguin.glb" id="23_ndwfr"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(200, 220)
@@ -504,7 +505,7 @@ x_max = 250.0
 y_min = 5.0
 
 [node name="ocean" type="MeshInstance3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 123.00397, 0, -14.71)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 123.00397, 0, -152.13065)
 mesh = SubResource("PlaneMesh_mymsq")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("ShaderMaterial_3pxpg")
@@ -647,6 +648,26 @@ skeleton = NodePath("")
 [node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg10/Cube"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg10/Cube/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_bq26l")
+
+[node name="Cube2" type="MeshInstance3D" parent="icebergs/iceberg10"]
+transform = Transform3D(5.92, 0, 0, 0, 0.5, 0, 0, 0, 4.8000007, -0.13214302, 0, -10.041168)
+mesh = SubResource("ArrayMesh_oocj6")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg10/Cube2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg10/Cube2/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_bq26l")
+
+[node name="Cube3" type="MeshInstance3D" parent="icebergs/iceberg10"]
+transform = Transform3D(5.92, 0, 7.450581e-09, 0, 0.5, 0, 0, 0, 4.8000007, -0.2579497, 0, -19.600868)
+mesh = SubResource("ArrayMesh_oocj6")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg10/Cube3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg10/Cube3/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="land" type="Node3D" parent="."]
@@ -962,10 +983,98 @@ npc_idle = ExtResource("22_ndwfr")
 player_name = "Pen"
 
 [node name="Area3D" type="Area3D" parent="ending/ending_dialogue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1106873, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ending/ending_dialogue/Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2446594, 7.793542, -0.638443)
 shape = SubResource("BoxShape3D_nc5r2")
+
+[node name="Penguins" type="Node3D" parent="ending"]
+transform = Transform3D(0.64, 0, 9.313226e-10, 0, 0.6399999, 0, 9.313226e-10, 0, 0.64, -0.002715245, 0.40639347, -0.254467)
+
+[node name="SacklessPenguin" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3370883, 0, -0.11598664, 0, 5.914999, 0, 0.09418869, 0, -0.4151001, 0.11635702, 1.0209713, -0.19087982)
+
+[node name="SacklessPenguin2" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3653518, 0, -0.006261686, 0, 6.6575365, 0, 0.006411328, 0, -0.35682443, 0.112857744, 1.0209713, -0.5188236)
+
+[node name="SacklessPenguin3" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.35483995, 0, -0.07877397, 0, 5.8204103, 0, 0.0878557, 0, -0.31815976, 0.17421325, 1.0209713, -0.8621063)
+
+[node name="SacklessPenguin13" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3317864, 0, -0.113829315, 0, 4.4668436, 0, 0.15431531, 0, -0.24473932, 0.4799474, 1.0209713, -0.5816574)
+
+[node name="SacklessPenguin14" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.34600726, 0, 0.087820955, 0, 4.4668436, 0, -0.119056456, 0, -0.25522918, -0.42814553, 1.0209713, -0.68362427)
+
+[node name="SacklessPenguin4" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36792, 0, -0.07338991, 0, 5.389526, 0, 0.10280365, 0, -0.26265237, -0.07462411, 1.0209713, -0.34784126)
+
+[node name="SacklessPenguin5" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.34381345, 0, -0.13304184, 0, 4.8870287, 0, 0.122983575, 0, -0.37193263, -0.077805236, 1.0209713, -0.6459713)
+
+[node name="SacklessPenguin6" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3275297, 0, -0.13260205, 0, 5.3033404, 0, 0.16276062, 0, -0.26684037, -0.09796049, 1.0209713, -0.9637394)
+
+[node name="SacklessPenguin7" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3468215, 0, 0.05795419, 0, 5.9149976, 0, -0.047062565, 0, -0.42708585, 0.10615525, 1.0209713, -1.1469631)
+
+[node name="SacklessPenguin8" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3653518, 0, -0.006261686, 0, 6.6575365, 0, 0.006411328, 0, -0.35682443, 0.10265599, 1.0209713, -1.4749069)
+
+[node name="SacklessPenguin9" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3654981, 0, -0.0057508824, 0, 5.8204103, 0, 0.0064138947, 0, -0.3277162, 0.1640115, 1.0209713, -1.8181896)
+
+[node name="SacklessPenguin10" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36791998, 0, -0.07338991, 0, 5.389526, 0, 0.10280365, 0, -0.26265237, -0.08482586, 1.0209713, -1.3039265)
+
+[node name="SacklessPenguin11" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36509126, 0, -0.006930737, 0, 4.887029, 0, 0.006406756, 0, -0.39495057, -0.08800699, 1.0209713, -1.6020546)
+
+[node name="SacklessPenguin12" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.365685, 0, -0.0052281073, 0, 5.3033404, 0, 0.0064171744, 0, -0.29792574, -0.026318938, 1.0209713, -1.9141655)
+
+[node name="SacklessPenguin15" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3370883, 0, -0.11598664, 0, 5.914999, 0, 0.09418869, 0, -0.4151001, 0.09801388, 1.0209713, -1.909956)
+
+[node name="SacklessPenguin16" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3653518, 0, -0.006261686, 0, 6.6575365, 0, 0.006411328, 0, -0.35682443, 0.09451459, 1.0209713, -2.2378998)
+
+[node name="SacklessPenguin17" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.35483995, 0, -0.07877397, 0, 5.8204103, 0, 0.0878557, 0, -0.31815976, 0.1558701, 1.0209713, -2.5811806)
+
+[node name="SacklessPenguin18" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.33178636, 0, -0.113829315, 0, 4.4668436, 0, 0.1543153, 0, -0.24473931, 0.46160424, 1.0209713, -2.3007317)
+
+[node name="SacklessPenguin19" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3460073, 0, 0.087820955, 0, 4.4668436, 0, -0.119056456, 0, -0.25522918, -0.44648868, 1.0209713, -2.4026985)
+
+[node name="SacklessPenguin20" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36791998, 0, -0.07338991, 0, 5.389526, 0, 0.10280365, 0, -0.26265237, -0.09296723, 1.0209713, -2.0669155)
+
+[node name="SacklessPenguin21" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.34381342, 0, -0.13304183, 0, 4.8870287, 0, 0.12298357, 0, -0.37193263, -0.09614839, 1.0209713, -2.3650475)
+
+[node name="SacklessPenguin22" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3275297, 0, -0.13260205, 0, 5.3033404, 0, 0.16276062, 0, -0.26684037, -0.11630361, 1.0209713, -2.6828136)
+
+[node name="SacklessPenguin23" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3468215, 0, 0.05795419, 0, 5.914997, 0, -0.047062565, 0, -0.42708585, 0.0878121, 1.0209713, -2.8660393)
+
+[node name="SacklessPenguin24" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3653518, 0, -0.006261686, 0, 6.6575365, 0, 0.006411328, 0, -0.35682443, 0.08431287, 1.0209713, -3.1939812)
+
+[node name="SacklessPenguin25" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3654981, 0, -0.005750882, 0, 5.8204103, 0, 0.0064138947, 0, -0.3277162, 0.14566834, 1.0209713, -3.5372639)
+
+[node name="SacklessPenguin26" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36791995, 0, -0.07338991, 0, 5.389526, 0, 0.10280365, 0, -0.26265237, -0.10316898, 1.0209713, -3.0230007)
+
+[node name="SacklessPenguin27" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36509123, 0, -0.006930737, 0, 4.887029, 0, 0.006406756, 0, -0.39495057, -0.10635014, 1.0209713, -3.3211308)
+
+[node name="SacklessPenguin28" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36568496, 0, -0.005228107, 0, 5.3033404, 0, 0.0064171744, 0, -0.29792574, -0.04466206, 1.0209713, -3.6332397)
 
 [connection signal="body_entered" from="Sally/DialogueArea" to="Sally" method="_on_area_3d_body_entered"]
 [connection signal="dialogue_finished" from="Sally/DialogueController" to="Sally" method="_on_dialogue_finished"]
