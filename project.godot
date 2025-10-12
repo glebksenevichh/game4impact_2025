@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="games4impact_2025"
-run/main_scene="uid://dd06k8eebp42d"
+run/main_scene="uid://b4t5j052rfyjg"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
