@@ -1,0 +1,238 @@
+[gd_scene load_steps=23 format=3 uid="uid://c5uhikk06s0md"]
+
+[ext_resource type="PackedScene" uid="uid://bg2clfrpasm6i" path="res://assets/penguin/low_poly_emperor_penguin.glb" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://jup7n8vhavtr" path="res://scripts/main_menu.gd" id="1_lgwnu"]
+[ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="1_wu84c"]
+[ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="2_8ln24"]
+[ext_resource type="Material" uid="uid://18d55re03p3k" path="res://assets/snow_main_menu.tres" id="2_ekxnf"]
+[ext_resource type="PackedScene" uid="uid://bm85ddi7ds27w" path="res://assets/ship.glb" id="5_8ln24"]
+[ext_resource type="Material" uid="uid://c6ux1fo6fp1kg" path="res://assets/snow_main_menu_no_shadows.tres" id="5_tbmy8"]
+[ext_resource type="PackedScene" uid="uid://ban5x7a2sxxhd" path="res://assets/boulder.glb" id="6_oa1go"]
+[ext_resource type="PackedScene" uid="uid://bout6ctjpq703" path="res://assets/boulder_ramp.glb" id="7_tbmy8"]
+[ext_resource type="Script" uid="uid://bithy8dctdyml" path="res://scripts/boulder.gd" id="9_flqon"]
+[ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="9_jk1qb"]
+[ext_resource type="FontFile" uid="uid://cbfii5cbgh04p" path="res://fonts/Monopack-Personal_Use.ttf" id="10_5dd4i"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rtw2f"]
+size = Vector2(500, 300)
+subdivide_width = 100
+subdivide_depth = 100
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_oa1go"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jvqv0"]
+noise = SubResource("FastNoiseLite_oa1go")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tbmy8"]
+render_priority = 0
+shader = ExtResource("1_wu84c")
+shader_parameter/albedo = Color(0.0030197538, 0.274413, 0.42986482, 1)
+shader_parameter/water_texture1 = ExtResource("2_8ln24")
+shader_parameter/water_texture2 = ExtResource("2_8ln24")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_jvqv0")
+shader_parameter/scroll_speed1 = Vector2(0.03, 0.001)
+shader_parameter/scroll_speed2 = Vector2(-0.03, 0.003)
+shader_parameter/blend_factor = 9.665
+shader_parameter/scale1 = Vector2(10, 10)
+shader_parameter/scale2 = Vector2(6, 2)
+shader_parameter/wave_strength = 0.7
+shader_parameter/wave_scale = 1.08
+shader_parameter/pixelation_level = 256
+shader_parameter/FoamSize = 0.735
+shader_parameter/WaterOpacity = -0.415
+shader_parameter/FoamGlowIntensity = 5.26
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wu84c"]
+
+[sub_resource type="Sky" id="Sky_wu84c"]
+sky_material = SubResource("ProceduralSkyMaterial_wu84c")
+
+[sub_resource type="Environment" id="Environment_vue75"]
+background_mode = 2
+sky = SubResource("Sky_wu84c")
+tonemap_mode = 3
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 3.0
+glow_strength = 0.67
+glow_blend_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7572004, 0.65262693, 0.51844144, 1)
+fog_density = 1.0
+
+[sub_resource type="Animation" id="Animation_lgwnu"]
+resource_name = "fall"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.27, 0.49, 0.6333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.2908367, -0.74532866, 5.199758), Vector3(-1.2908367, -0.3766597, 4.8364983), Vector3(-1.2908367, -0.6828938, 4.5405087), Vector3(-1.2908367, -1.4445765, 4.25271)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.49),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 2.814099, 0), Vector3(2.7838001, 2.8134708, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rcqid"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.2908367, -0.74532866, 5.199758)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rcqid"]
+_data = {
+&"fall": SubResource("Animation_lgwnu"),
+&"idle": SubResource("Animation_rcqid")
+}
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("1_lgwnu")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.7886696)
+
+[node name="ocean" type="MeshInstance3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.476845, -5.3526583, -133.52155)
+mesh = SubResource("PlaneMesh_rtw2f")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_tbmy8")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_vue75")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(-0.9583226, -0.056957122, 0.2799532, 0, 0.97992474, 0.19936794, -0.2856885, 0.19105878, -0.939084, 0, 0, 0)
+light_color = Color(0.98436075, 0.7020037, 0.5435359, 1)
+shadow_enabled = true
+
+[node name="low_poly_emperor_penguin" parent="." instance=ExtResource("1_l6cm7")]
+transform = Transform3D(-0.94685155, 0, 0.32167083, 0, 1, 0, -0.32167083, 0, -0.94685155, -1.2908367, -0.74532866, 5.199758)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="low_poly_emperor_penguin"]
+libraries = {
+&"": SubResource("AnimationLibrary_rcqid")
+}
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(0.9737381, 0, -0.22767113, 0, 1, 0, 0.22767113, 0, 0.9737381, -1.4251568, -1.2576561, 7.5057197)
+material_override = ExtResource("2_ekxnf")
+size = Vector3(7.76062, 1, 5.534973)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(0.9737381, 0, -0.22767113, 0, 1, 0, 0.22767113, 0, 0.9737381, -12.325142, -13.323311, -217.8582)
+material_override = ExtResource("5_tbmy8")
+size = Vector3(252.22507, 1, 439.4626)
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("5_8ln24")]
+transform = Transform3D(533.1273, 0, 846.035, 0, 999.99994, 0, -846.035, 0, 533.1273, 47.26041, -5.029993, -11.443564)
+
+[node name="boulder" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.20334242, -0.20264998, 0.5325504, -0.111414395, 0.54039013, 0.24817432, -0.55880564, -0.1814845, 0.14430763, -3.0803876, -5.952912, -16.007935)
+script = ExtResource("9_flqon")
+
+[node name="boulder9" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.53868014, 0.1986605, -0.19074282, -0.119028024, 0.5457959, 0.23230268, 0.2483569, -0.16931087, 0.5250504, 18.311346, -5.952912, -35.357887)
+script = ExtResource("9_flqon")
+
+[node name="boulder3" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.07716962, -0.13471615, 0.100605205, -0.02096284, 0.102123, 0.15282819, -0.16682449, -0.07514954, 0.027333837, -4.9566803, -5.952912, -6.582034)
+script = ExtResource("9_flqon")
+
+[node name="boulder4" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.08684382, 0.14107062, -0.082354315, -0.020962846, 0.10212302, 0.1528282, 0.1619991, -0.062409744, 0.06392428, 7.4199495, -5.952912, -9.892175)
+script = ExtResource("9_flqon")
+
+[node name="boulder5" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.05398399, 0.08769254, -0.05119325, -0.01303096, 0.06348188, 0.09500129, 0.10070215, -0.038795225, 0.039736725, -16.127743, -5.6839314, -2.431037)
+script = ExtResource("9_flqon")
+
+[node name="boulder6" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.05398399, 0.08769254, -0.05119325, -0.01303096, 0.06348188, 0.09500129, 0.10070215, -0.038795225, 0.039736725, 5.723448, -5.6839314, -5.8323064)
+script = ExtResource("9_flqon")
+
+[node name="boulder10" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.08684382, 0.14107062, -0.082354315, -0.020962846, 0.10212302, 0.1528282, 0.1619991, -0.062409744, 0.06392428, 0.969661, -5.9529138, -58.52612)
+script = ExtResource("9_flqon")
+
+[node name="boulder12" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.18307613, 0.29739207, -0.17361186, -0.21427846, -0.05553679, -0.3210925, -0.26956975, 0.24611707, 0.13732629, 14.201953, -7.564247, -58.52612)
+script = ExtResource("9_flqon")
+
+[node name="boulder13" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.18307613, 0.29739207, -0.17361186, -0.21427846, -0.05553679, -0.3210925, -0.26956975, 0.24611707, 0.13732629, 55.569885, -7.564247, -37.875393)
+script = ExtResource("9_flqon")
+
+[node name="boulder14" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.3170874, 0.05303286, -0.22077838, -0.21427846, -0.055536773, -0.32109246, -0.075101964, 0.38236523, -0.016015925, -28.256813, -7.564247, -20.160715)
+script = ExtResource("9_flqon")
+
+[node name="boulder11" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(0.05398399, 0.08769254, -0.05119325, -0.01303096, 0.06348188, 0.09500129, 0.10070215, -0.038795225, 0.039736725, 0.71665955, -5.6839323, -35.75363)
+script = ExtResource("9_flqon")
+
+[node name="boulder7" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(-0.11358333, 0.0031886895, -0.017710527, -0.012095111, -0.09733028, 0.06004598, -0.01332438, 0.061168976, 0.09646667, 22.12497, -5.6839314, -18.19081)
+script = ExtResource("9_flqon")
+
+[node name="boulder8" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(-0.11358333, 0.0031886895, -0.017710527, -0.012095111, -0.09733028, 0.06004598, -0.01332438, 0.061168976, 0.09646667, 10.492867, -5.6839314, -25.173069)
+script = ExtResource("9_flqon")
+
+[node name="boulder2" parent="." instance=ExtResource("6_oa1go")]
+transform = Transform3D(-0.49589, -0.14954706, 0.31265622, -0.13029969, -0.42529568, -0.41008633, 0.3211546, -0.40346563, 0.3163866, 27.112206, -7.5525894, -26.428062)
+script = ExtResource("9_flqon")
+
+[node name="boulder_ramp" parent="." instance=ExtResource("7_tbmy8")]
+transform = Transform3D(0.6968441, 0.5990732, -0.39435938, -0.08625201, 0.6158486, 0.78312904, 0.7120174, -0.51170456, 0.48082167, -19.068075, -5.7583733, -44.942062)
+script = ExtResource("9_flqon")
+
+[node name="UiFade" parent="." instance=ExtResource("9_jk1qb")]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UiFade"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -404.0
+offset_top = -158.0
+offset_right = 396.0
+offset_bottom = -29.38501
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("10_5dd4i")
+theme_override_font_sizes/normal_font_size = 50
+text = "Press Space to Begin"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
