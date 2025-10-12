@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=56 format=4 uid="uid://bl2s54iciqsg3"]
 
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
@@ -18,10 +18,12 @@
 [ext_resource type="Script" uid="uid://6skalcxh4tnl" path="res://scripts/bird.gd" id="16_0e4v7"]
 [ext_resource type="Texture2D" uid="uid://bwlwb85dib06v" path="res://assets/low_poly_bird_animated_Image_0.jpg" id="17_6nivd"]
 [ext_resource type="Texture2D" uid="uid://b1qpxi6go41sh" path="res://assets/low_poly_bird_animated_Image_1.jpg" id="18_al56o"]
-[ext_resource type="PackedScene" path="res://scenes/shark_obstacle.tscn" id="19_6nivd"]
+[ext_resource type="PackedScene" uid="uid://dhavo5grwbwwj" path="res://scenes/shark_obstacle.tscn" id="19_6nivd"]
 [ext_resource type="PackedScene" uid="uid://bgkox4wpnckkt" path="res://scenes/checkpoint.tscn" id="20_al56o"]
 [ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="21_siio1"]
 [ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_ndwfr"]
+[ext_resource type="PackedScene" uid="uid://dh6fgyouqnoig" path="res://assets/penguin/sackless_penguin.glb" id="23_ndwfr"]
+[ext_resource type="Script" uid="uid://bdhslsdia03qw" path="res://scripts/cam_speed_change.gd" id="24_nc5r2"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(200, 220)
@@ -494,17 +496,20 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_nc5r2"]
 size = Vector3(1, 13.839172, 22.89566)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_sjhni"]
+size = Vector3(3.4697266, 14.680176, 19.664185)
+
 [node name="root" type="Node3D"]
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("1_u2c82")]
-transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 1.9133568, 5.494993, 10)
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 2.9578667, 5.5558205, 10.000004)
 follow_target = NodePath("../Penguin")
-follow_speed = 10.0
-x_max = 250.0
+follow_speed = 15.0
+x_max = 485.705
 y_min = 5.0
 
 [node name="ocean" type="MeshInstance3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 123.00397, 0, -14.71)
+transform = Transform3D(4.178195, 0, 0, 0, 2, 0, 0, 0, 2, 315.2014, 0, -152.13065)
 mesh = SubResource("PlaneMesh_mymsq")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("ShaderMaterial_3pxpg")
@@ -516,9 +521,8 @@ environment = SubResource("Environment_mx8sn")
 transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, -12.928633, 24.717098, 10.502985)
 
 [node name="Penguin" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("1_v3uhd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9392128, 2.8152704, -1.8757434)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105327606, 2.8760986, -1.8757396)
 collision_layer = 3
-floor_snap_length = 0.5
 jump_velocity = 15.0
 acceleration = 14.0
 down_slope_speed_increase_while_sliding = 80.0
@@ -587,16 +591,6 @@ shape = SubResource("ConcavePolygonShape3D_bq26l")
 [node name="iceberg6" type="Node3D" parent="icebergs"]
 transform = Transform3D(-0.25136077, 0, -1.7194449, 0, 1, 0, 1.1403121, 0, -0.37901992, 130.53795, 0, 0)
 
-[node name="Cube" type="MeshInstance3D" parent="icebergs/iceberg6"]
-transform = Transform3D(5.92, 0, 0, 0, 0.5, 0, 0, 0, 4.8, 0, 0, 0)
-mesh = SubResource("ArrayMesh_oocj6")
-skeleton = NodePath("")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg6/Cube"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg6/Cube/StaticBody3D"]
-shape = SubResource("ConcavePolygonShape3D_bq26l")
-
 [node name="iceberg7" type="Node3D" parent="icebergs"]
 transform = Transform3D(-0.0065448973, 0, -1.130957, 0, 0.642, 0, 0.74997145, 0, -0.009869706, 151.85808, 0.034362793, 0)
 
@@ -614,13 +608,42 @@ shape = SubResource("ConcavePolygonShape3D_bq26l")
 transform = Transform3D(-0.015271427, 0, -2.6388993, 0, 1.498, 0, 1.7499334, 0, -0.02302931, 180.68784, 0.034362793, 0)
 
 [node name="Cube" type="MeshInstance3D" parent="icebergs/iceberg8"]
-transform = Transform3D(5.92, 0, 0, 0, 0.5, 0, 0, 0, 4.8, 0, 0, 0)
+transform = Transform3D(5.92, 0, 2.2351742e-08, 0, 10.132253, 0, 0, 0, 4.8000007, -0.29607946, 0, -22.498268)
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg8/Cube"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg8/Cube/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_bq26l")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="icebergs/iceberg8/Cube/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_bq26l")
+
+[node name="Cube3" type="MeshInstance3D" parent="icebergs/iceberg8"]
+transform = Transform3D(5.92, 0, 5.2154064e-08, 0, 10.132254, 0, 0, 0, 4.8000007, -3.2156765, -3.705737, -51.33841)
+mesh = SubResource("ArrayMesh_oocj6")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg8/Cube3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg8/Cube3/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_bq26l")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="icebergs/iceberg8/Cube3/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_bq26l")
+
+[node name="Cube2" type="MeshInstance3D" parent="icebergs/iceberg8"]
+transform = Transform3D(5.92, 0, 0, 0, 0.5, 0, 0, 0, 4.8, 0, 0, 0)
+mesh = SubResource("ArrayMesh_oocj6")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg8/Cube2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg8/Cube2/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_bq26l")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="icebergs/iceberg8/Cube2/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="iceberg9" type="Node3D" parent="icebergs"]
@@ -637,7 +660,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="iceberg10" type="Node3D" parent="icebergs"]
-transform = Transform3D(-0.015271427, 0, -2.6388993, 0, 1.498, 0, 1.7499334, 0, -0.02302931, 231.6221, 0.034362793, 0)
+transform = Transform3D(-0.015271427, 0, -2.6388993, 0, 1.498, 0, 1.7499334, 0, -0.02302931, 465.9519, 0.034362793, 0)
 
 [node name="Cube" type="MeshInstance3D" parent="icebergs/iceberg10"]
 transform = Transform3D(5.92, 0, 0, 0, 0.5, 0, 0, 0, 4.8, 0, 0, 0)
@@ -647,6 +670,36 @@ skeleton = NodePath("")
 [node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg10/Cube"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg10/Cube/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_bq26l")
+
+[node name="Cube4" type="MeshInstance3D" parent="icebergs/iceberg10"]
+transform = Transform3D(5.92, 0, 7.450581e-09, 0, 0.5, 0, 0, 0, 4.8000007, 0.18174338, 0, 13.810135)
+mesh = SubResource("ArrayMesh_oocj6")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg10/Cube4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg10/Cube4/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_bq26l")
+
+[node name="Cube2" type="MeshInstance3D" parent="icebergs/iceberg10"]
+transform = Transform3D(5.92, 0, 0, 0, 0.5, 0, 0, 0, 4.8000007, -0.13214302, 0, -10.041168)
+mesh = SubResource("ArrayMesh_oocj6")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg10/Cube2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg10/Cube2/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_bq26l")
+
+[node name="Cube3" type="MeshInstance3D" parent="icebergs/iceberg10"]
+transform = Transform3D(5.92, 0, 7.450581e-09, 0, 0.5, 0, 0, 0, 4.8000007, -0.2579497, 0, -19.600868)
+mesh = SubResource("ArrayMesh_oocj6")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="icebergs/iceberg10/Cube3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="icebergs/iceberg10/Cube3/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="land" type="Node3D" parent="."]
@@ -793,7 +846,7 @@ shape = SubResource("ConcavePolygonShape3D_5fr2l")
 transform = Transform3D(-0.064009786, 0, -0.99794924, 0, 1, 0, 0.99794924, 0, -0.064009786, 91.802795, -1.8991346, 18.622353)
 
 [node name="Cube" type="MeshInstance3D" parent="boulder_ramp"]
-transform = Transform3D(9.906273, -0.86689746, 1.0556788, 0.17681122, 8.476946, 5.3019013, -1.3545132, -5.2335362, 8.412824, -23.378738, 4.5189915, -9.436813)
+transform = Transform3D(9.905405, -0.91696835, 1.0209502, 0.10776388, 7.9365706, 6.0827055, -1.3680484, -6.0141606, 7.871379, -23.254814, -0.80831623, -7.5045013)
 material_override = ExtResource("8_k5pu3")
 mesh = SubResource("ArrayMesh_6rpv5")
 skeleton = NodePath("")
@@ -804,7 +857,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_k5pu3")
 
 [node name="Cube2" type="MeshInstance3D" parent="boulder_ramp"]
-transform = Transform3D(9.905353, -1.0440507, 0.8911669, -0.101970196, 5.91461, 8.062698, -1.3688762, -7.99546, 5.8479867, -22.87657, 4.5189915, -1.6076813)
+transform = Transform3D(9.9053545, -1.0440507, 0.89116716, -0.101970196, 5.91461, 8.062698, -1.3688762, -7.99546, 5.8479877, -22.876574, 0.75967026, -1.6076813)
 material_override = ExtResource("8_k5pu3")
 mesh = SubResource("ArrayMesh_6rpv5")
 skeleton = NodePath("")
@@ -815,7 +868,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_k5pu3")
 
 [node name="Cube3" type="MeshInstance3D" parent="boulder_ramp"]
-transform = Transform3D(9.910132, -1.14013, 0.6997452, -0.3378074, 2.9284294, 9.555646, -1.2943823, -9.493398, 2.8636043, -22.50278, 7.231037, 4.2200165)
+transform = Transform3D(9.909535, -1.1345478, 0.7170795, -0.31895977, 3.1989725, 9.469162, -1.3037121, -9.406363, 3.1338513, -22.502785, 7.231037, 4.220024)
 material_override = ExtResource("8_k5pu3")
 mesh = SubResource("ArrayMesh_6rpv5")
 skeleton = NodePath("")
@@ -823,6 +876,55 @@ skeleton = NodePath("")
 [node name="StaticBody3D" type="StaticBody3D" parent="boulder_ramp/Cube3"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="boulder_ramp/Cube3/StaticBody3D"]
+transform = Transform3D(1, 0, 7.450581e-09, 2.6077032e-08, 1, 9.778887e-09, -3.7252903e-09, -7.683411e-08, 0.9999998, -0.00021344423, -0.003027916, 0.0010159016)
+shape = SubResource("ConcavePolygonShape3D_k5pu3")
+
+[node name="Cube4" type="MeshInstance3D" parent="boulder_ramp"]
+transform = Transform3D(12.603495, -0.7197565, -0.15665579, -0.7088423, -12.581197, 0.7756598, -0.2003327, -0.7655426, -12.600178, -33.1352, 7.231037, -161.54526)
+material_override = ExtResource("8_k5pu3")
+mesh = SubResource("ArrayMesh_6rpv5")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="boulder_ramp/Cube4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="boulder_ramp/Cube4/StaticBody3D"]
+transform = Transform3D(1, -3.7252903e-09, 3.7252903e-09, 1.1175871e-08, 1, 1.1641532e-08, 3.7252903e-09, 1.14087015e-08, 0.99999994, 7.402897e-05, 0.0010490417, -0.0003528595)
+shape = SubResource("ConcavePolygonShape3D_k5pu3")
+
+[node name="Cube5" type="MeshInstance3D" parent="boulder_ramp"]
+transform = Transform3D(-12.510776, 1.4323645, -0.90530956, -0.40268615, 4.038697, 11.954806, 1.6459335, 11.87552, -3.9564686, -37.08342, 16.541527, -223.10031)
+material_override = ExtResource("8_k5pu3")
+mesh = SubResource("ArrayMesh_6rpv5")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="boulder_ramp/Cube5"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="boulder_ramp/Cube5/StaticBody3D"]
+transform = Transform3D(1, -3.7252903e-09, 3.7252903e-09, 1.1175871e-08, 1, 1.1641532e-08, 3.7252903e-09, 1.14087015e-08, 0.99999994, 7.402897e-05, 0.0010490417, -0.0003528595)
+shape = SubResource("ConcavePolygonShape3D_k5pu3")
+
+[node name="Cube6" type="MeshInstance3D" parent="boulder_ramp"]
+transform = Transform3D(-12.607576, -0.1390788, -0.64855653, 0.6490252, -0.03936839, -12.608242, 0.13687217, -12.624174, 0.046465613, -42.795113, 32.60923, -241.05664)
+material_override = ExtResource("8_k5pu3")
+mesh = SubResource("ArrayMesh_6rpv5")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="boulder_ramp/Cube6"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="boulder_ramp/Cube6/StaticBody3D"]
+transform = Transform3D(1, -3.7252903e-09, 3.7252903e-09, 1.1175871e-08, 1, 1.1641532e-08, 3.7252903e-09, 1.14087015e-08, 0.99999994, 7.402897e-05, 0.0010490417, -0.0003528595)
+shape = SubResource("ConcavePolygonShape3D_k5pu3")
+
+[node name="Cube7" type="MeshInstance3D" parent="boulder_ramp"]
+transform = Transform3D(-26.109543, 1.5577891, -2.9890938, 1.210213, 25.283873, 3.3757305, 3.2020755, 3.1461642, -25.648758, -31.118036, 22.23505, -269.79257)
+material_override = ExtResource("8_k5pu3")
+mesh = SubResource("ArrayMesh_6rpv5")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="boulder_ramp/Cube7"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="boulder_ramp/Cube7/StaticBody3D"]
+transform = Transform3D(0.9999998, -3.7252903e-09, 3.7252903e-09, 3.7252903e-09, 0.9999999, 6.2864274e-09, 3.7252903e-09, 8.8475645e-09, 0.9999998, 0.0033156276, 0.0011115074, -0.0019807816)
 shape = SubResource("ConcavePolygonShape3D_k5pu3")
 
 [node name="ice break" parent="." instance=ExtResource("15_ff0s2")]
@@ -937,18 +1039,44 @@ libraries = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.77478, 26.424519, 0)
 
 [node name="SharkObstacle" parent="." instance=ExtResource("19_6nivd")]
-transform = Transform3D(0.14999999, -7.450581e-09, 0, 0, -6.5567085e-09, 0.15, 3.7252903e-09, -0.14999999, -6.556708e-09, 163.21288, 2.066598, 0.43307114)
-time_interval = 1.5
+transform = Transform3D(0.14999999, -7.450581e-09, 0, 0, -6.5567085e-09, 0.15, 3.7252903e-09, -0.14999999, -6.556708e-09, 162.42831, 4.785238, 0.042802334)
+time_interval = 5.0
 
 [node name="Checkpoint" parent="." instance=ExtResource("20_al56o")]
 transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 82.847626, 14.74276, -1.876)
 
+[node name="Checkpoint2" parent="." instance=ExtResource("20_al56o")]
+transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 151.61484, 1.4264989, -1.876)
+
+[node name="Checkpoint3" parent="." instance=ExtResource("20_al56o")]
+transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 205.91829, 3.1076922, -1.876)
+
+[node name="Checkpoint4" parent="." instance=ExtResource("20_al56o")]
+transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 231.87561, 19.666033, -1.876)
+
+[node name="Checkpoint5" parent="." instance=ExtResource("20_al56o")]
+transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 309.79193, 20.412874, -1.876)
+
+[node name="Checkpoint6" parent="." instance=ExtResource("20_al56o")]
+transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 330.0208, 45.705666, -1.876)
+
+[node name="Checkpoint7" parent="." instance=ExtResource("20_al56o")]
+transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 427.9118, 3.0713234, -1.876)
+
 [node name="SharkObstacle2" parent="." instance=ExtResource("19_6nivd")]
-transform = Transform3D(-0.14999999, -1.3113416e-08, -5.7320567e-16, 0, -6.556708e-09, 0.15, -1.3113416e-08, 0.14999999, 6.5567085e-09, 198.23888, 3.0800133, 2.9618664)
+transform = Transform3D(-0.14999999, -1.3113416e-08, -5.7320567e-16, 0, -6.556708e-09, 0.15, -1.3113416e-08, 0.14999999, 6.5567085e-09, 197.63362, 5.271338, 2.1991959)
+time_interval = 3.5
+
+[node name="SharkObstacle4" parent="." instance=ExtResource("19_6nivd")]
+transform = Transform3D(0.14999999, -4.440892e-16, 5.3290707e-16, -2.3294105e-23, -6.5567076e-09, 0.15, -4.440892e-16, -0.14999999, -6.556708e-09, 286.60022, 15.276927, -3.8210745)
 time_interval = 2.0
 
+[node name="SharkObstacle5" parent="." instance=ExtResource("19_6nivd")]
+transform = Transform3D(0.14999999, -4.440892e-16, 5.3290707e-16, -2.3294105e-23, -6.5567076e-09, 0.15, -4.440892e-16, -0.14999999, -6.556708e-09, 447.21802, 5.1466627, -3.8210745)
+time_interval = 0.75
+
 [node name="ending" type="Node3D" parent="."]
-transform = Transform3D(-0.09040685, 0, -12.666718, 0, 0.749, 0, 10.359606, 0, -0.110540695, 231.6221, 0.034362793, 0)
+transform = Transform3D(-0.09040685, 0, -12.666718, 0, 0.749, 0, 10.359606, 0, -0.110540695, 481.12656, 0.034362793, 0)
 
 [node name="ending_dialogue" type="Node3D" parent="ending"]
 transform = Transform3D(-0.00084232906, 0, 0.096521415, 0, 1.3351134, 0, -0.07894104, 0, -0.0006889075, 0, 0, 0)
@@ -962,10 +1090,149 @@ npc_idle = ExtResource("22_ndwfr")
 player_name = "Pen"
 
 [node name="Area3D" type="Area3D" parent="ending/ending_dialogue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1106873, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ending/ending_dialogue/Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2446594, 7.793542, -0.638443)
 shape = SubResource("BoxShape3D_nc5r2")
+
+[node name="Penguins" type="Node3D" parent="ending"]
+transform = Transform3D(0.64, 0, 9.313226e-10, 0, 0.6399999, 0, 9.313226e-10, 0, 0.64, -0.002715245, 0.40639347, -0.254467)
+
+[node name="SacklessPenguin" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3370883, 0, -0.11598664, 0, 5.914999, 0, 0.09418869, 0, -0.4151001, 0.11635702, 1.0209713, -0.19087982)
+
+[node name="SacklessPenguin2" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3653518, 0, -0.006261686, 0, 6.6575365, 0, 0.006411328, 0, -0.35682443, 0.112857744, 1.0209713, -0.5188236)
+
+[node name="SacklessPenguin3" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.35483995, 0, -0.07877397, 0, 5.8204103, 0, 0.0878557, 0, -0.31815976, 0.17421325, 1.0209713, -0.8621063)
+
+[node name="SacklessPenguin13" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3317864, 0, -0.113829315, 0, 4.4668436, 0, 0.15431531, 0, -0.24473932, 0.4799474, 1.0209713, -0.5816574)
+
+[node name="SacklessPenguin14" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.34600726, 0, 0.087820955, 0, 4.4668436, 0, -0.119056456, 0, -0.25522918, -0.42814553, 1.0209713, -0.68362427)
+
+[node name="SacklessPenguin4" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36792, 0, -0.07338991, 0, 5.389526, 0, 0.10280365, 0, -0.26265237, -0.07462411, 1.0209713, -0.34784126)
+
+[node name="SacklessPenguin5" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.34381345, 0, -0.13304184, 0, 4.8870287, 0, 0.122983575, 0, -0.37193263, -0.077805236, 1.0209713, -0.6459713)
+
+[node name="SacklessPenguin6" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3275297, 0, -0.13260205, 0, 5.3033404, 0, 0.16276062, 0, -0.26684037, -0.09796049, 1.0209713, -0.9637394)
+
+[node name="SacklessPenguin7" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3468215, 0, 0.05795419, 0, 5.9149976, 0, -0.047062565, 0, -0.42708585, 0.10615525, 1.0209713, -1.1469631)
+
+[node name="SacklessPenguin8" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3653518, 0, -0.006261686, 0, 6.6575365, 0, 0.006411328, 0, -0.35682443, 0.10265599, 1.0209713, -1.4749069)
+
+[node name="SacklessPenguin9" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3654981, 0, -0.0057508824, 0, 5.8204103, 0, 0.0064138947, 0, -0.3277162, 0.1640115, 1.0209713, -1.8181896)
+
+[node name="SacklessPenguin10" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36791998, 0, -0.07338991, 0, 5.389526, 0, 0.10280365, 0, -0.26265237, -0.08482586, 1.0209713, -1.3039265)
+
+[node name="SacklessPenguin11" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36509126, 0, -0.006930737, 0, 4.887029, 0, 0.006406756, 0, -0.39495057, -0.08800699, 1.0209713, -1.6020546)
+
+[node name="SacklessPenguin12" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.365685, 0, -0.0052281073, 0, 5.3033404, 0, 0.0064171744, 0, -0.29792574, -0.026318938, 1.0209713, -1.9141655)
+
+[node name="SacklessPenguin15" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3370883, 0, -0.11598664, 0, 5.914999, 0, 0.09418869, 0, -0.4151001, 0.09801388, 1.0209713, -1.909956)
+
+[node name="SacklessPenguin16" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3653518, 0, -0.006261686, 0, 6.6575365, 0, 0.006411328, 0, -0.35682443, 0.09451459, 1.0209713, -2.2378998)
+
+[node name="SacklessPenguin17" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.35483995, 0, -0.07877397, 0, 5.8204103, 0, 0.0878557, 0, -0.31815976, 0.1558701, 1.0209713, -2.5811806)
+
+[node name="SacklessPenguin18" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.33178636, 0, -0.113829315, 0, 4.4668436, 0, 0.1543153, 0, -0.24473931, 0.46160424, 1.0209713, -2.3007317)
+
+[node name="SacklessPenguin19" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3460073, 0, 0.087820955, 0, 4.4668436, 0, -0.119056456, 0, -0.25522918, -0.44648868, 1.0209713, -2.4026985)
+
+[node name="SacklessPenguin20" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36791998, 0, -0.07338991, 0, 5.389526, 0, 0.10280365, 0, -0.26265237, -0.09296723, 1.0209713, -2.0669155)
+
+[node name="SacklessPenguin21" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.34381342, 0, -0.13304183, 0, 4.8870287, 0, 0.12298357, 0, -0.37193263, -0.09614839, 1.0209713, -2.3650475)
+
+[node name="SacklessPenguin22" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3275297, 0, -0.13260205, 0, 5.3033404, 0, 0.16276062, 0, -0.26684037, -0.11630361, 1.0209713, -2.6828136)
+
+[node name="SacklessPenguin23" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3468215, 0, 0.05795419, 0, 5.914997, 0, -0.047062565, 0, -0.42708585, 0.0878121, 1.0209713, -2.8660393)
+
+[node name="SacklessPenguin24" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3653518, 0, -0.006261686, 0, 6.6575365, 0, 0.006411328, 0, -0.35682443, 0.08431287, 1.0209713, -3.1939812)
+
+[node name="SacklessPenguin25" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.3654981, 0, -0.005750882, 0, 5.8204103, 0, 0.0064138947, 0, -0.3277162, 0.14566834, 1.0209713, -3.5372639)
+
+[node name="SacklessPenguin26" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36791995, 0, -0.07338991, 0, 5.389526, 0, 0.10280365, 0, -0.26265237, -0.10316898, 1.0209713, -3.0230007)
+
+[node name="SacklessPenguin27" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36509123, 0, -0.006930737, 0, 4.887029, 0, 0.006406756, 0, -0.39495057, -0.10635014, 1.0209713, -3.3211308)
+
+[node name="SacklessPenguin28" parent="ending/Penguins" instance=ExtResource("23_ndwfr")]
+transform = Transform3D(-0.36568496, 0, -0.005228107, 0, 5.3033404, 0, 0.0064171744, 0, -0.29792574, -0.04466206, 1.0209713, -3.6332397)
+
+[node name="ice break2" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.67207, 7.2589474, -3.3341546)
+
+[node name="ice break4" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.54931, 8.771036, -3.3341546)
+
+[node name="ice break3" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.42679, 7.2589474, -3.3341546)
+
+[node name="ice break5" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 219.09752, 2.4444118, -3.274231)
+
+[node name="ice break6" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(0.93003964, 0.36745912, 0, -0.36745912, 0.93003964, 0, 0, 0, 1, 211.41624, 7.5702734, -2.589487)
+
+[node name="ice break7" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(0.8625932, -0.50589824, 0, 0.50589824, 0.8625932, 0, 0, 0, 1, 221.31862, 10.656815, -2.2188282)
+
+[node name="ice break8" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(0.8625932, -0.50589824, 0, 0.50589824, 0.8625932, 0, 0, 0, 1, 288.5109, 7.0860043, -2.2188282)
+
+[node name="ice break11" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 292.66595, 18.908676, -2.2188282)
+
+[node name="ice break12" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 286.27444, 21.901493, -2.2188282)
+
+[node name="ice break13" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(0.8980276, -0.43993917, 0, 0.43993917, 0.8980276, 0, 0, 0, 1, 295.1266, 26.502142, -2.2188263)
+
+[node name="ice break15" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(0.9597122, -0.28098497, 0, 0.28098497, 0.9597122, 0, 0, 0, 1, 302.7624, 31.380993, -2.2188263)
+
+[node name="ice break14" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, 313.4467, 34.84227, -2.2188263)
+
+[node name="ice break10" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(0.99511784, -0.0986945, 0, 0.0986945, 0.99511784, 0, 0, 0, 1, 299.17844, 10.885359, -2.2188282)
+
+[node name="ice break9" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(0.8600571, 0.5101977, 0, -0.5101977, 0.8600571, 0, 0, 0, 1, 275.77502, 10.282119, -2.2188282)
+
+[node name="CamSpeedChange" type="Area3D" parent="." node_paths=PackedStringArray("cam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337.41022, 43.508167, -6.248913)
+script = ExtResource("24_nc5r2")
+cam = NodePath("../Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CamSpeedChange"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2348633, 6.840088, 6.5322876)
+shape = SubResource("BoxShape3D_sjhni")
 
 [connection signal="body_entered" from="Sally/DialogueArea" to="Sally" method="_on_area_3d_body_entered"]
 [connection signal="dialogue_finished" from="Sally/DialogueController" to="Sally" method="_on_dialogue_finished"]
@@ -973,3 +1240,4 @@ shape = SubResource("BoxShape3D_nc5r2")
 [connection signal="timeout" from="Bird/Timer" to="Bird" method="_on_timer_timeout"]
 [connection signal="dialogue_finished" from="ending/ending_dialogue/DialogueController" to="ending/ending_dialogue" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="ending/ending_dialogue/Area3D" to="ending/ending_dialogue" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="CamSpeedChange" to="CamSpeedChange" method="_on_body_entered"]

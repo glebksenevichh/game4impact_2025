@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://nr6ekaqqvpyj"]
+
+[ext_resource type="Script" uid="uid://c0vf3y4nwf0rm" path="res://scripts/penguin_sound_player.gd" id="1_s8iis"]
+[ext_resource type="AudioStream" uid="uid://b6ychkj1l3b65" path="res://sounds/jump.wav" id="2_6bmtx"]
+[ext_resource type="AudioStream" uid="uid://ci7pkcusp8so1" path="res://sounds/sliding.wav" id="3_yv4ys"]
+[ext_resource type="AudioStream" uid="uid://cdfd42jr3m0d1" path="res://sounds/walk.wav" id="4_h0nog"]
+
+[node name="PenguinSoundController" type="Node3D"]
+script = ExtResource("1_s8iis")
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_6bmtx")
+
+[node name="SlideSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_yv4ys")
+
+[node name="WalkSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_h0nog")

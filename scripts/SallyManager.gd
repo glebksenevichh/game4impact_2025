@@ -11,7 +11,7 @@ var dialogue = [
 		"text": "nice nice\nso like... you guys just... walk everywhere huh"
 	},
 	{
-		"name": "Me",
+		"name": "Peng",
 		"text": "we uhm.. waddle, actually\nnot much choice when you can't fly"
 	},
 	{
@@ -19,7 +19,7 @@ var dialogue = [
 		"text": "right right, the whole flightless thing\nman that's gotta be rough for migration season\ni just kinda... whoosh\nand i'm there yknow?"
 	},
 	{
-		"name": "Me",
+		"name": "Peng",
 		"text": "must be nice...\nshow off"
 	},
 	{
@@ -27,7 +27,7 @@ var dialogue = [
 		"text": "haha no offense!!\ni mean you guys are built different\nall that blubber, the swimming, very cool very cool\nbut like... overland?\nnuh uh nuh uh"
 	},
 	{
-		"name": "Me",
+		"name": "Peng",
 		"text": "tell me about it\nwe manage"
 	},
 	{
