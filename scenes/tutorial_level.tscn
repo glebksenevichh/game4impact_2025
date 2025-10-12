@@ -1,5 +1,9 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 [gd_scene load_steps=15 format=3 uid="uid://dd06k8eebp42d"]
+=======
+[gd_scene load_steps=22 format=3 uid="uid://dd06k8eebp42d"]
+>>>>>>> Stashed changes
 =======
 [gd_scene load_steps=22 format=3 uid="uid://dd06k8eebp42d"]
 >>>>>>> Stashed changes
@@ -9,6 +13,7 @@
 =======
 [ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 >>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="2_hpxl2"]
@@ -17,6 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="6_31kg2"]
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="7_31kg2"]
 =======
+=======
+>>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="2_hpxl2"]
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="3_fem2g"]
@@ -27,6 +34,9 @@
 [ext_resource type="Texture2D" uid="uid://dfm5522cmuh0l" path="res://textures/snow/Snow010A_1K-PNG_NormalGL.png" id="9_vlwwk"]
 [ext_resource type="PackedScene" uid="uid://bgkox4wpnckkt" path="res://scenes/checkpoint.tscn" id="10_vlwwk"]
 [ext_resource type="PackedScene" uid="uid://bhxvjcdb1ibaa" path="res://scenes/bird.tscn" id="11_qc43e"]
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
@@ -73,6 +83,23 @@ ambient_light_color = Color(0.68235296, 0.63529414, 0.3529412, 1)
 glow_enabled = true
 glow_intensity = 3.39
 glow_strength = 0.7
+<<<<<<< Updated upstream
+=======
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w40hx"]
+albedo_texture = ExtResource("8_w40hx")
+normal_enabled = true
+normal_scale = 4.96
+normal_texture = ExtResource("9_vlwwk")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w40hx"]
+material = SubResource("StandardMaterial3D_w40hx")
+size = Vector2(2, 4)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vlwwk"]
+material = SubResource("StandardMaterial3D_w40hx")
+size = Vector2(2, 2.35)
+>>>>>>> Stashed changes
 
 [node name="root" type="Node3D"]
 
@@ -105,12 +132,15 @@ environment = SubResource("Environment_mx8sn")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
 transform = Transform3D(0.8660254, 0.43301272, -0.25, 0.10404976, 0.33297917, 0.93717587, 0.48905382, -0.8376305, 0.2433136, -12.928633, 24.717098, 10.502985)
+<<<<<<< Updated upstream
 
 [node name="Penguin" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("6_31kg2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1488506, 2.320277, -1.8757434)
 jump_velocity = 15.0
 acceleration = 14.0
 ui = NodePath("../UiFade")
+=======
+>>>>>>> Stashed changes
 
 [node name="UiFade" parent="." instance=ExtResource("7_31kg2")]
 
@@ -197,4 +227,7 @@ transform = Transform3D(0.18145433, -0.04580906, 0.070539765, 2.7768001e-09, 0.1
 start_position = Vector3(9.723, 13.308, 13.649)
 perch_position = Vector3(16.997, 1.011, 4.817)
 end_position = Vector3(31.15, 13.308, 14.083)
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
