@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=37 format=4 uid="uid://bl2s54iciqsg3"]
 
 [ext_resource type="PackedScene" uid="uid://dh21xcov0kon6" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
@@ -8,12 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="6_2sb77"]
 [ext_resource type="Material" uid="uid://swihhxuxo7kg" path="res://textures/dirt.tres" id="7_u2c82"]
 [ext_resource type="Material" uid="uid://uwolqqwnc563" path="res://textures/rock.tres" id="8_k5pu3"]
-[ext_resource type="Script" uid="uid://b7b3k0l7wj3lk" path="res://scenes/SallyManager.gd" id="9_5fr2l"]
+[ext_resource type="Script" uid="uid://b7b3k0l7wj3lk" path="res://scripts/SallyManager.gd" id="9_5fr2l"]
 [ext_resource type="PackedScene" uid="uid://dhwib8jooba0f" path="res://scenes/dialogue.tscn" id="10_2sb77"]
 [ext_resource type="Texture2D" uid="uid://cxwnnhwsw7tqa" path="res://assets/birdPortraits/Peng_Talk.png" id="11_adxub"]
 [ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="12_ff0s2"]
 [ext_resource type="Texture2D" uid="uid://p5qde50pi2pa" path="res://assets/birdPortraits/Pietre_Talk.png" id="13_uk2yf"]
 [ext_resource type="Texture2D" uid="uid://bbpbyxd0r1i5u" path="res://assets/birdPortraits/Pietre_Idle.png" id="14_ondrs"]
+[ext_resource type="PackedScene" path="res://scenes/ice_breakable.tscn" id="15_ff0s2"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(200, 220)
@@ -189,7 +190,7 @@ size = Vector3(6.130005, 6.024414, 9.262207)
 [node name="root" type="Node3D"]
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("1_u2c82")]
-transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 64.8554, 18.003048, 10)
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 1.9133568, 5.494993, 10)
 follow_target = NodePath("../Penguin")
 follow_speed = 10.0
 x_max = 100.0
@@ -209,7 +210,7 @@ environment = SubResource("Environment_mx8sn")
 transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, -12.928633, 24.717098, 10.502985)
 
 [node name="Penguin" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("1_v3uhd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.00283, 15.323325, -1.8757434)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9392128, 2.8152704, -1.8757434)
 collision_layer = 3
 jump_velocity = 15.0
 acceleration = 14.0
@@ -249,7 +250,7 @@ shape = SubResource("ConcavePolygonShape3D_bq26l")
 transform = Transform3D(-0.25136077, 0, -1.7194449, 0, 1, 0, 1.1403121, 0, -0.37901992, 47.323215, 0.26070976, 0)
 
 [node name="Cube" type="MeshInstance3D" parent="icebergs/iceberg3"]
-transform = Transform3D(5.92, 0, 0, 0, 0.5, 0, 0, 0, 4.8, 0, 0, 0)
+transform = Transform3D(5.9200006, 0, 1.1920929e-07, 0, 0.5, 0, 0, 0, 4.8, -2.5206223, 0, -7.583498)
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
 
@@ -263,7 +264,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 1.4901161e-08, 0, 1, -0.119131565, 0, 
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="Cube2" type="MeshInstance3D" parent="icebergs/iceberg3"]
-transform = Transform3D(5.920001, 0, 2.3841858e-07, 0, 0.5, 0, 0, 0, 4.8, 5.25353, 0, -5.9018955)
+transform = Transform3D(5.920001, 0, 2.3841858e-07, 0, 0.5, 0, 0, 0, 4.8, 2.7329087, 0, -13.485388)
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
 
@@ -280,7 +281,7 @@ shape = SubResource("ConcavePolygonShape3D_bq26l")
 transform = Transform3D(-0.25136077, 0, -1.7194449, 0, 1.4767542, 0, 1.1403121, 0, -0.37901992, 44.682537, 0, 0)
 
 [node name="Cube" type="MeshInstance3D" parent="land"]
-transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 0.49999997, 0, 5.9604645e-08, 0, 4.8, 0, 0, 0)
+transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 0.49999994, 0, 1.1920929e-07, 0, 4.8, -2.5206223, 0, -7.583494)
 material_override = ExtResource("7_u2c82")
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
@@ -291,7 +292,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="Cube6" type="MeshInstance3D" parent="land"]
-transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 0.49999994, 0, 1.1920929e-07, 0, 4.8, -8.525902, 0, -25.650866)
+transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 0.49999994, 0, 1.7881393e-07, 0, 4.8, -11.046524, 0, -33.23436)
 material_override = ExtResource("7_u2c82")
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
@@ -302,7 +303,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="Cube7" type="MeshInstance3D" parent="land"]
-transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 1.3354493, 0, 2.3841858e-07, 0, 4.8, 1.7439022, 0, -27.152178)
+transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 1.3354493, 0, 2.3841858e-07, 0, 4.8, -0.77672005, 0, -34.735672)
 material_override = ExtResource("7_u2c82")
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
@@ -313,7 +314,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="Cube9" type="MeshInstance3D" parent="land"]
-transform = Transform3D(5.915967, -0.049209952, -0.009837985, 0.21814604, 1.3263047, 0.5321431, -0.012133479, -0.14805211, 4.770401, -3.5154972, 0, -26.383322)
+transform = Transform3D(5.9159665, -0.049209952, -0.009838104, 0.21814604, 1.3263047, 0.5321431, -0.01213336, -0.14805211, 4.7704005, -6.0361195, 0, -33.96682)
 material_override = ExtResource("7_u2c82")
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
@@ -327,7 +328,7 @@ shape = SubResource("ConcavePolygonShape3D_bq26l")
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="Cube8" type="MeshInstance3D" parent="land"]
-transform = Transform3D(5.012874, 0.7097761, 0.10752213, -3.1464126, 1.1264442, 0.3729446, 0.13261038, -0.10376014, 4.784283, 10.139253, -1.7130969, -25.45624)
+transform = Transform3D(5.012874, 0.7097761, 0.10752213, -3.1464126, 1.1264442, 0.3729446, 0.13261038, -0.10376014, 4.784283, 7.6186295, -1.7130969, -33.039734)
 material_override = ExtResource("7_u2c82")
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
@@ -338,7 +339,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="Cube2" type="MeshInstance3D" parent="land"]
-transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 0.49999994, 0, 1.7881393e-07, 0, 4.8, 5.009013, 0, -4.69742)
+transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 0.49999994, 0, 2.3841858e-07, 0, 4.8, 2.48839, 0, -12.280916)
 material_override = ExtResource("7_u2c82")
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
@@ -349,7 +350,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="Cube5" type="MeshInstance3D" parent="land"]
-transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 0.49999994, 0, 2.3841858e-07, 0, 4.8, 4.506773, 0, -11.517115)
+transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 0.49999994, 0, 2.3841858e-07, 0, 4.8, 1.9861512, 0, -19.100607)
 material_override = ExtResource("7_u2c82")
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
@@ -360,7 +361,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="Cube3" type="MeshInstance3D" parent="land"]
-transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 0.49999994, 0, 2.3841858e-07, 0, 4.8, -9.166559, 0, -2.6251335)
+transform = Transform3D(5.92, 0, 1.1920929e-07, 0, 0.49999994, 0, 2.3841858e-07, 0, 4.8, -11.687181, 0, -10.2086315)
 material_override = ExtResource("7_u2c82")
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
@@ -371,7 +372,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="Cube4" type="MeshInstance3D" parent="land"]
-transform = Transform3D(10.162387, 0, 2.3841858e-07, 0, 1.2743797, 0, 4.7683716e-07, 0, 4.041765, -2.7586412, 0.3605195, -6.0079594)
+transform = Transform3D(10.162387, 0, 2.3841858e-07, 0, 1.2743797, 0, 4.7683716e-07, 0, 4.041765, -5.2792635, 0.3605195, -13.591455)
 material_override = ExtResource("7_u2c82")
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
@@ -384,7 +385,7 @@ shape = SubResource("ConcavePolygonShape3D_bq26l")
 [node name="boulder" type="Node3D" parent="."]
 
 [node name="boulder" type="MeshInstance3D" parent="boulder"]
-transform = Transform3D(-1.2363291, 0, 15.452884, 0, 10.000001, 0, -11.277917, 0, -1.6940037, 74.319435, 0.8863201, 11.889931)
+transform = Transform3D(-1.2363291, 0, 15.452884, 0, 10.000001, 0, -11.277917, 0, -1.6940037, 87.992424, 0.8863201, 11.889931)
 mesh = SubResource("ArrayMesh_r5j7p")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("8_k5pu3")
@@ -395,7 +396,7 @@ surface_material_override/0 = ExtResource("8_k5pu3")
 shape = SubResource("ConcavePolygonShape3D_5fr2l")
 
 [node name="boulder2" type="MeshInstance3D" parent="boulder"]
-transform = Transform3D(4.383712, 0, -8.987939, 0, 9.999999, 0, 8.987939, 0, 4.383712, 56.68776, -0.18619442, -0.16501808)
+transform = Transform3D(4.383712, 0, -8.987939, 0, 9.999999, 0, 8.987939, 0, 4.383712, 70.36075, -0.18619442, -0.16501808)
 mesh = SubResource("ArrayMesh_r5j7p")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("8_k5pu3")
@@ -406,7 +407,7 @@ surface_material_override/0 = ExtResource("8_k5pu3")
 shape = SubResource("ConcavePolygonShape3D_5fr2l")
 
 [node name="boulder3" type="MeshInstance3D" parent="boulder"]
-transform = Transform3D(4.383712, 0, -8.987939, 0, 9.999999, 0, 8.987939, 0, 4.383712, 59.88346, -0.8411894, -2.6447945)
+transform = Transform3D(4.383712, 0, -8.987939, 0, 9.999999, 0, 8.987939, 0, 4.383712, 73.55645, -0.8411894, -2.6447945)
 mesh = SubResource("ArrayMesh_r5j7p")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("8_k5pu3")
@@ -420,7 +421,7 @@ shape = SubResource("ConcavePolygonShape3D_5fr2l")
 transform = Transform3D(-0.064009786, 0, -0.99794924, 0, 1, 0, 0.99794924, 0, -0.064009786, 91.802795, -1.8991346, 18.622353)
 
 [node name="Cube" type="MeshInstance3D" parent="boulder_ramp"]
-transform = Transform3D(9.906272, -0.8668973, 1.0556788, 0.17681122, 8.476946, 5.3019013, -1.354513, -5.233536, 8.412824, -22.503532, 4.5189915, 4.2081375)
+transform = Transform3D(9.906273, -0.86689746, 1.0556788, 0.17681122, 8.476946, 5.3019013, -1.3545132, -5.2335362, 8.412824, -23.378738, 4.5189915, -9.436813)
 material_override = ExtResource("8_k5pu3")
 mesh = SubResource("ArrayMesh_6rpv5")
 skeleton = NodePath("")
@@ -431,7 +432,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_k5pu3")
 
 [node name="Cube2" type="MeshInstance3D" parent="boulder_ramp"]
-transform = Transform3D(9.905352, -1.0440507, 0.8911668, -0.101970196, 5.91461, 8.062698, -1.3688762, -7.99546, 5.847986, -22.001364, 4.5189915, 12.03727)
+transform = Transform3D(9.905353, -1.0440507, 0.8911669, -0.101970196, 5.91461, 8.062698, -1.3688762, -7.99546, 5.8479867, -22.87657, 4.5189915, -1.6076813)
 material_override = ExtResource("8_k5pu3")
 mesh = SubResource("ArrayMesh_6rpv5")
 skeleton = NodePath("")
@@ -442,7 +443,7 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_k5pu3")
 
 [node name="Cube3" type="MeshInstance3D" parent="boulder_ramp"]
-transform = Transform3D(9.910132, -1.14013, 0.69974506, -0.3378074, 2.9284294, 9.555646, -1.2943823, -9.493396, 2.863604, -21.627575, 7.231037, 17.864967)
+transform = Transform3D(9.910132, -1.14013, 0.6997452, -0.3378074, 2.9284294, 9.555646, -1.2943823, -9.493398, 2.8636043, -22.50278, 7.231037, 4.2200165)
 material_override = ExtResource("8_k5pu3")
 mesh = SubResource("ArrayMesh_6rpv5")
 skeleton = NodePath("")
@@ -459,7 +460,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.83276, 0, -20.427883)
 transform = Transform3D(-1.8975215, 0, 1.0839049, 0, 1, 0, -0.7188307, 0, -1.8170476, 15.508606, 0, 19.852062)
 
 [node name="Cube" type="MeshInstance3D" parent="island4/iceberg2"]
-transform = Transform3D(5.92, 0, 0, 0, 0.5, 0, 0, 0, 4.8, 0, 0, 0)
+transform = Transform3D(5.92, 0, 0, 0, 0.5, 0, -1.1920929e-07, 0, 4.7999997, -5.8775215, 0, 2.3251705)
 mesh = SubResource("ArrayMesh_oocj6")
 skeleton = NodePath("")
 
@@ -482,7 +483,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3868866, -2.6429749, 0)
 collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sally/Area3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2700577, -2.512207, -4.1311035)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.943047, -2.512207, -4.1311035)
 shape = SubResource("BoxShape3D_5fr2l")
 
 [node name="DialogueController" parent="Sally" instance=ExtResource("10_2sb77")]
@@ -491,4 +492,8 @@ player_idle = ExtResource("12_ff0s2")
 npc_talking = ExtResource("13_uk2yf")
 npc_idle = ExtResource("14_ondrs")
 
+[node name="ice break" parent="." instance=ExtResource("15_ff0s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.845394, 0, 0)
+
 [connection signal="body_entered" from="Sally/Area3D" to="Sally" method="_on_area_3d_body_entered"]
+[connection signal="dialogue_finished" from="Sally/DialogueController" to="Sally" method="_on_dialogue_finished"]

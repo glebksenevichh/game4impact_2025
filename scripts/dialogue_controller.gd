@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal dialogue_finished
+
 @onready var dialogue_label = $Control/DialogueLabel
 @onready var name_label = $Control/NameLabel
 @onready var player_portrait = $Player
@@ -68,6 +70,7 @@ func _process(delta):
 		if current_index >= lines.size():
 			hide()
 			lines.clear()
+			dialogue_finished.emit()
 		else:
 			char_index = 0
 			timer = 0.0
@@ -104,6 +107,7 @@ func _input(event):
 			if current_index >= lines.size():
 				hide()
 				lines.clear()
+				dialogue_finished.emit()  
 			else:
 				char_index = 0
 				timer = 0.0

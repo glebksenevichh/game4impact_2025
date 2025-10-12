@@ -1,5 +1,5 @@
 extends Node3D
-
+var entered: bool = false
 
 var dialogue = [
 	{
@@ -40,6 +40,11 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	print("entered")
-	get_tree().paused = true
-	$DialogueController.start(dialogue)
+	if not entered:
+		print("entered")
+		get_tree().paused = true
+		entered = true
+		$DialogueController.start(dialogue)
+		
+func _on_dialogue_finished():
+	get_tree().paused = false
