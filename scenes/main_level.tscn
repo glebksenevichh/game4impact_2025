@@ -1,8 +1,8 @@
 [gd_scene load_steps=55 format=4 uid="uid://bl2s54iciqsg3"]
 
-[ext_resource type="PackedScene" uid="uid://dh21xcov0kon6" path="res://scenes/player_camera.tscn" id="1_u2c82"]
+[ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
-[ext_resource type="Shader" path="res://scripts/ocean_surface.gdshader" id="2_k5pu3"]
+[ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="2_k5pu3"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="3_iqu8w"]
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="4_5fr2l"]
 [ext_resource type="Script" uid="uid://c0vf3y4nwf0rm" path="res://scripts/penguin_sound_player.gd" id="6_1bmon"]
@@ -17,12 +17,12 @@
 [ext_resource type="PackedScene" uid="uid://dhwib8jooba0f" path="res://scenes/dialogue.tscn" id="10_2sb77"]
 [ext_resource type="Texture2D" uid="uid://cxwnnhwsw7tqa" path="res://assets/birdPortraits/Peng_Talk.png" id="11_adxub"]
 [ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="12_ff0s2"]
-[ext_resource type="Texture2D" uid="uid://p5qde50pi2pa" path="res://assets/birdPortraits/Pietre_Talk.png" id="13_uk2yf"]
-[ext_resource type="Texture2D" uid="uid://bbpbyxd0r1i5u" path="res://assets/birdPortraits/Pietre_Idle.png" id="14_ondrs"]
-[ext_resource type="PackedScene" path="res://scenes/ice_breakable.tscn" id="15_ff0s2"]
+[ext_resource type="PackedScene" uid="uid://0of3l3wpc6wr" path="res://scenes/ice_breakable.tscn" id="15_ff0s2"]
 [ext_resource type="Script" uid="uid://6skalcxh4tnl" path="res://scripts/bird.gd" id="16_0e4v7"]
 [ext_resource type="Texture2D" uid="uid://bwlwb85dib06v" path="res://assets/low_poly_bird_animated_Image_0.jpg" id="17_6nivd"]
 [ext_resource type="Texture2D" uid="uid://b1qpxi6go41sh" path="res://assets/low_poly_bird_animated_Image_1.jpg" id="18_al56o"]
+[ext_resource type="Texture2D" uid="uid://8nhcghmxu0as" path="res://assets/birdPortraits/Sally_Talk.png" id="19_nc5r2"]
+[ext_resource type="Texture2D" uid="uid://be7xiumusv61y" path="res://assets/birdPortraits/Sally_Idle.png" id="20_sjhni"]
 [ext_resource type="PackedScene" uid="uid://cex83mkmegr8" path="res://scenes/ambient_sound_player.tscn" id="21_1bmon"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
@@ -806,8 +806,8 @@ shape = SubResource("BoxShape3D_5fr2l")
 [node name="DialogueController" parent="Sally" instance=ExtResource("10_2sb77")]
 player_talking = ExtResource("11_adxub")
 player_idle = ExtResource("12_ff0s2")
-npc_talking = ExtResource("13_uk2yf")
-npc_idle = ExtResource("14_ondrs")
+npc_talking = ExtResource("19_nc5r2")
+npc_idle = ExtResource("20_sjhni")
 
 [node name="EntryArea" type="Area3D" parent="Sally"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7177048, -12.213288, 0)
@@ -900,6 +900,7 @@ libraries = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.77478, 26.424519, 0)
 
 [node name="AmbientSoundPlayer" parent="." instance=ExtResource("21_1bmon")]
+process_mode = 3
 
 [connection signal="jumped" from="Penguin" to="Penguin/PenguinSoundPlayer" method="_on_penguin_jumped"]
 [connection signal="sliding_finished" from="Penguin" to="Penguin/PenguinSoundPlayer" method="_on_penguin_sliding_finished"]

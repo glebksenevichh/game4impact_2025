@@ -16,13 +16,12 @@ signal dialogue_finished
 @export var npc_talking: Texture2D
 @export var npc_idle: Texture2D
 @export var player_name: String = "Me"
-
-# Audio settings
+ 
 @export var player_pitch_min: float = 1.0
 @export var player_pitch_max: float = 1.2
 @export var npc_pitch_min: float = 0.8
 @export var npc_pitch_max: float = 1.0
-@export var blip_interval: int = 2  # Play sound every N characters
+@export var blip_interval: int = 2  
 
 var lines: Array = []
 var current_index: int = 0
@@ -42,14 +41,12 @@ func _process(delta):
 	var current_name = lines[current_index]["name"]
 	name_label.text = current_name + ":"
 	
-	# Determine if it's the player or NPC
 	var is_player = (current_name == player_name)
 	
 	if char_index < current_text.length():
 		is_typing = true
 		timer += delta
 		
-		# Update textures - both always visible
 		if is_player:
 			player_portrait.texture = player_talking
 			npc_portrait.texture = npc_idle
