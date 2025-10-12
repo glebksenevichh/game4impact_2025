@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=4 uid="uid://c6jkf78kmh4k0"]
+[gd_scene load_steps=41 format=4 uid="uid://c6jkf78kmh4k0"]
 
 [ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
@@ -21,6 +21,9 @@
 [ext_resource type="Texture2D" uid="uid://p5qde50pi2pa" path="res://assets/birdPortraits/Pietre_Talk.png" id="19_qhnon"]
 [ext_resource type="Texture2D" uid="uid://bbpbyxd0r1i5u" path="res://assets/birdPortraits/Pietre_Idle.png" id="20_qvjt5"]
 [ext_resource type="PackedScene" uid="uid://ban5x7a2sxxhd" path="res://assets/boulder.glb" id="21_6jlns"]
+[ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_qhnon"]
+[ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="22_qvjt5"]
+[ext_resource type="Script" uid="uid://djai1p0yh0wol" path="res://scripts/tutorial_level_end.gd" id="24_srty0"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(500, 300)
@@ -124,6 +127,9 @@ data = PackedVector3Array(-0.8422, -0.3967, -0.19049999, -0.9208, -0.3885, -0.22
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lhmm1"]
 size = Vector3(1, 2.2348633, 6.633667)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qvjt5"]
+size = Vector3(18.530243, 4.645508, 14.281982)
 
 [node name="root" type="Node3D"]
 
@@ -301,5 +307,34 @@ transform = Transform3D(0.8117983, -0.875907, 0, 0.583938, 1.2176974, 0, 0, 0, 0
 [node name="boulder6" parent="." instance=ExtResource("21_6jlns")]
 transform = Transform3D(0.25, 0, 0, 0, 0.5, 0, 0, 0, 0.25, 101.31288, -2.8324728, -32.94998)
 
+[node name="ship" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.59125, 2.2779927, 0)
+script = ExtResource("22_qvjt5")
+
+[node name="DialogueController" parent="ship" instance=ExtResource("16_gnurf")]
+player_talking = ExtResource("17_2h3h0")
+player_idle = ExtResource("18_6jlns")
+npc_talking = ExtResource("22_qhnon")
+npc_idle = ExtResource("22_qhnon")
+player_name = "Pen"
+
+[node name="Area3D" type="Area3D" parent="ship"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ship/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.80519104, 0.5756974, -1.4248657)
+shape = SubResource("BoxShape3D_lhmm1")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.9405, 0, -4.092285)
+script = ExtResource("24_srty0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07810974, -1.1781874, 0)
+shape = SubResource("BoxShape3D_qvjt5")
+debug_color = Color(0.95203096, 1.2513996e-06, 0.5582295, 1)
+
 [connection signal="dialogue_finished" from="Peter/DialogueController" to="Peter" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="Peter/Area3D" to="Peter" method="_on_area_3d_body_entered"]
+[connection signal="dialogue_finished" from="ship/DialogueController" to="ship" method="_on_dialogue_finished"]
+[connection signal="body_entered" from="ship/Area3D" to="ship" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
