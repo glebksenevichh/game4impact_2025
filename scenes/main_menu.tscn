@@ -233,6 +233,26 @@ text = "Press Space to Begin"
 horizontal_alignment = 1
 vertical_alignment = 2
 
+[node name="RichTextLabel2" type="RichTextLabel" parent="UiFade"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = -610.0
+offset_right = 326.32
+offset_bottom = -332.42
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/default_color = Color(0.847856, 0.67752165, 0.2487657, 1)
+theme_override_fonts/normal_font = ExtResource("10_5dd4i")
+theme_override_font_sizes/normal_font_size = 70
+text = "Fight or Flight"
+horizontal_alignment = 1
+vertical_alignment = 2
+
 [node name="Timer" type="Timer" parent="."]
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
