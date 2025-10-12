@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 [gd_scene load_steps=24 format=3 uid="uid://b4t5j052rfyjg"]
+=======
+[gd_scene load_steps=23 format=3 uid="uid://b4t5j052rfyjg"]
+>>>>>>> Stashed changes
 
 [ext_resource type="PackedScene" uid="uid://bg2clfrpasm6i" path="res://assets/penguin/low_poly_emperor_penguin.glb" id="1_l6cm7"]
 [ext_resource type="Script" uid="uid://jup7n8vhavtr" path="res://scripts/main_menu.gd" id="1_lgwnu"]
@@ -20,7 +24,7 @@ subdivide_depth = 100
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_oa1go"]
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jvqv0"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_flqon"]
 noise = SubResource("FastNoiseLite_oa1go")
 seamless = true
 
@@ -30,7 +34,7 @@ shader = ExtResource("1_wu84c")
 shader_parameter/albedo = Color(0.0030197538, 0.274413, 0.42986482, 1)
 shader_parameter/water_texture1 = ExtResource("2_8ln24")
 shader_parameter/water_texture2 = ExtResource("2_8ln24")
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_jvqv0")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_flqon")
 shader_parameter/scroll_speed1 = Vector2(0.03, 0.001)
 shader_parameter/scroll_speed2 = Vector2(-0.03, 0.003)
 shader_parameter/blend_factor = 9.665
@@ -45,12 +49,12 @@ shader_parameter/FoamGlowIntensity = 5.26
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wu84c"]
 
-[sub_resource type="Sky" id="Sky_wu84c"]
+[sub_resource type="Sky" id="Sky_rcqid"]
 sky_material = SubResource("ProceduralSkyMaterial_wu84c")
 
 [sub_resource type="Environment" id="Environment_vue75"]
 background_mode = 2
-sky = SubResource("Sky_wu84c")
+sky = SubResource("Sky_rcqid")
 tonemap_mode = 3
 glow_enabled = true
 glow_normalized = true
@@ -142,14 +146,14 @@ _data = {
 [node name="MainMenu" type="Node3D"]
 script = ExtResource("1_lgwnu")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.7886696)
-
-[node name="ocean" type="MeshInstance3D" parent="Camera3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.476845, -5.3526583, -133.52155)
+[node name="ocean" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.476845, -5.3526583, -126.73288)
 mesh = SubResource("PlaneMesh_rtw2f")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("ShaderMaterial_tbmy8")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.7886696)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_vue75")

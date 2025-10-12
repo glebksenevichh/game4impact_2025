@@ -1,11 +1,15 @@
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 [gd_scene load_steps=15 format=3 uid="uid://dd06k8eebp42d"]
 =======
 [gd_scene load_steps=22 format=3 uid="uid://dd06k8eebp42d"]
 >>>>>>> Stashed changes
 =======
 [gd_scene load_steps=22 format=3 uid="uid://dd06k8eebp42d"]
+>>>>>>> Stashed changes
+=======
+[gd_scene load_steps=42 format=4 uid="uid://dd06k8eebp42d"]
 >>>>>>> Stashed changes
 
 <<<<<<< Updated upstream
@@ -30,7 +34,6 @@
 >>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="2_hpxl2"]
-[ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="3_fem2g"]
 [ext_resource type="MeshLibrary" uid="uid://buj5288swa6sp" path="res://assets/level_blocks.tres" id="4_31kg2"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="6_31kg2"]
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="7_31kg2"]
@@ -46,6 +49,23 @@
 =======
 [ext_resource type="Texture2D" uid="uid://c4ner56q4qln" path="res://assets/igloo_0.jpg" id="11_jjf0l"]
 [ext_resource type="PackedScene" uid="uid://c0ev4nelxdyio" path="res://scenes/ice_breakable.tscn" id="11_qc43e"]
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
+[ext_resource type="PackedScene" uid="uid://bm85ddi7ds27w" path="res://assets/ship.glb" id="13_vj1s7"]
+[ext_resource type="PackedScene" uid="uid://bhxvjcdb1ibaa" path="res://scenes/bird.tscn" id="14_471vg"]
+[ext_resource type="Script" uid="uid://g3rvedrp60jg" path="res://scenes/PeterController.gd" id="15_0phbf"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue.tscn" id="16_gnurf"]
+[ext_resource type="Texture2D" uid="uid://cxwnnhwsw7tqa" path="res://assets/birdPortraits/Peng_Talk.png" id="17_2h3h0"]
+[ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="18_6jlns"]
+[ext_resource type="Texture2D" uid="uid://p5qde50pi2pa" path="res://assets/birdPortraits/Pietre_Talk.png" id="19_qhnon"]
+[ext_resource type="Texture2D" uid="uid://bbpbyxd0r1i5u" path="res://assets/birdPortraits/Pietre_Idle.png" id="20_qvjt5"]
+[ext_resource type="PackedScene" uid="uid://ban5x7a2sxxhd" path="res://assets/boulder.glb" id="21_6jlns"]
+[ext_resource type="Script" uid="uid://bithy8dctdyml" path="res://scripts/boulder.gd" id="21_888my"]
+[ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_qhnon"]
+[ext_resource type="Script" path="res://scripts/ShipController.gd" id="22_qvjt5"]
+[ext_resource type="Script" uid="uid://djai1p0yh0wol" path="res://scripts/tutorial_level_end.gd" id="24_srty0"]
+[ext_resource type="PackedScene" uid="uid://b5olvq47vmmca" path="res://assets/sign/sign.glb" id="25_888my"]
 >>>>>>> Stashed changes
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
@@ -62,7 +82,7 @@ seamless = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3pxpg"]
 render_priority = 0
 shader = ExtResource("1_3vde5")
-shader_parameter/albedo = Color(0.0030197538, 0.274413, 0.42986482, 1)
+shader_parameter/albedo = Color(0.66012084, 0.8477437, 0.99884754, 1)
 shader_parameter/water_texture1 = ExtResource("2_hpxl2")
 shader_parameter/water_texture2 = ExtResource("2_hpxl2")
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_jvqv0")
@@ -78,6 +98,7 @@ shader_parameter/FoamSize = 0.1
 shader_parameter/WaterOpacity = 1.0
 shader_parameter/FoamGlowIntensity = 0.5
 
+<<<<<<< Updated upstream
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w7c3h"]
 panorama = ExtResource("3_fem2g")
 
@@ -95,6 +116,8 @@ glow_strength = 0.7
 <<<<<<< Updated upstream
 =======
 
+=======
+>>>>>>> Stashed changes
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w40hx"]
 albedo_texture = ExtResource("8_w40hx")
 normal_enabled = true
@@ -109,6 +132,25 @@ size = Vector2(2, 4)
 material = SubResource("StandardMaterial3D_w40hx")
 size = Vector2(2, 2.35)
 >>>>>>> Stashed changes
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_srty0"]
+
+[sub_resource type="Sky" id="Sky_wu84c"]
+sky_material = SubResource("ProceduralSkyMaterial_srty0")
+
+[sub_resource type="Environment" id="Environment_888my"]
+background_mode = 2
+sky = SubResource("Sky_wu84c")
+tonemap_mode = 3
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 3.0
+glow_strength = 0.67
+glow_blend_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7572004, 0.65262693, 0.51844144, 1)
+fog_density = 1.0
 
 [node name="root" type="Node3D"]
 
@@ -136,6 +178,7 @@ mesh = SubResource("PlaneMesh_mymsq")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("ShaderMaterial_3pxpg")
 
+<<<<<<< Updated upstream
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_mx8sn")
 
@@ -151,6 +194,8 @@ ui = NodePath("../UiFade")
 =======
 >>>>>>> Stashed changes
 
+=======
+>>>>>>> Stashed changes
 [node name="UiFade" parent="." instance=ExtResource("7_31kg2")]
 
 [node name="level" type="GridMap" parent="."]
@@ -231,6 +276,7 @@ transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 52.7203, 16.11834
 [node name="Checkpoint2" parent="." instance=ExtResource("10_vlwwk")]
 transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 93.86067, 4.808144, -0.8882716)
 
+<<<<<<< Updated upstream
 [node name="Bird" parent="." instance=ExtResource("11_qc43e")]
 transform = Transform3D(0.18145433, -0.04580906, 0.070539765, 2.7768001e-09, 0.16773412, 0.108927794, -0.08410902, -0.098827094, 0.1521804, 31.150068, 13.308112, 14.082834)
 start_position = Vector3(9.723, 13.308, 13.649)
@@ -239,4 +285,97 @@ end_position = Vector3(31.15, 13.308, 14.083)
 <<<<<<< Updated upstream
 >>>>>>> Stashed changes
 =======
+>>>>>>> Stashed changes
+=======
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("13_vj1s7")]
+transform = Transform3D(1500, 0, 0, 0, 1500, 0, 0, 0, 1500, 146.34477, 0.55884933, -2.6451864)
+
+[node name="Bird" parent="." instance=ExtResource("14_471vg")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.11811924, 8.320808, 0)
+start_position = Vector3(2.2668104, 8.763388, -1.5052466)
+perch_position = Vector3(16.755707, 1.1419215, -1.5052466)
+end_position = Vector3(21.798912, 8.763388, 13.533224)
+
+[node name="Peter" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.058814, 1.9401917, 0)
+script = ExtResource("15_0phbf")
+
+[node name="DialogueController" parent="Peter" instance=ExtResource("16_gnurf")]
+player_talking = ExtResource("17_2h3h0")
+player_idle = ExtResource("18_6jlns")
+npc_talking = ExtResource("19_qhnon")
+npc_idle = ExtResource("20_qvjt5")
+
+[node name="Area3D" type="Area3D" parent="Peter"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Peter/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61743164, -1.4248657)
+shape = SubResource("BoxShape3D_lhmm1")
+
+[node name="boulder" parent="." instance=ExtResource("21_6jlns")]
+transform = Transform3D(0.25, 0, 0, 0, 0.5, 0, 0, 0, 0.25, -0.6617222, 1.1854467, -21.54308)
+script = ExtResource("21_888my")
+
+[node name="boulder2" parent="." instance=ExtResource("21_6jlns")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.25, 26.201677, -3.8837461, -43.77699)
+script = ExtResource("21_888my")
+
+[node name="boulder3" parent="." instance=ExtResource("21_6jlns")]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 66.52712, -1.0186586, -64.28722)
+script = ExtResource("21_888my")
+
+[node name="boulder4" parent="." instance=ExtResource("21_6jlns")]
+transform = Transform3D(0.6636737, 0, 0.11644611, 0, 0.75, 0, -0.34933832, 0, 0.22122456, 41.43934, -3.8837461, -25.863018)
+script = ExtResource("21_888my")
+
+[node name="boulder5" parent="." instance=ExtResource("21_6jlns")]
+transform = Transform3D(0.8117983, -0.875907, 0, 0.583938, 1.2176974, 0, 0, 0, 0.25, 141.22336, -5.967681, -24.908623)
+script = ExtResource("21_888my")
+
+[node name="boulder6" parent="." instance=ExtResource("21_6jlns")]
+transform = Transform3D(0.25, 0, 0, 0, 0.5, 0, 0, 0, 0.25, 101.31288, -2.8324728, -32.94998)
+script = ExtResource("21_888my")
+
+[node name="ship" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.59125, 2.2779927, 0)
+script = ExtResource("22_qvjt5")
+
+[node name="DialogueController" parent="ship" instance=ExtResource("16_gnurf")]
+player_talking = ExtResource("17_2h3h0")
+player_idle = ExtResource("18_6jlns")
+npc_talking = ExtResource("22_qhnon")
+npc_idle = ExtResource("22_qhnon")
+player_name = "Pen"
+
+[node name="Area3D" type="Area3D" parent="ship"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ship/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.80519104, 0.5756974, -1.4248657)
+shape = SubResource("BoxShape3D_lhmm1")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.9405, 0, -4.092285)
+script = ExtResource("24_srty0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07810974, -1.1781874, 0)
+shape = SubResource("BoxShape3D_qvjt5")
+debug_color = Color(0.95203096, 1.2513996e-06, 0.5582295, 1)
+
+[node name="sign" parent="." instance=ExtResource("25_888my")]
+transform = Transform3D(0.3898313, -0.09025143, -0.6045753, 0.04890848, 0.71936065, -0.07585038, 0.60931486, -5.401671e-09, 0.39288735, 5.941367, 0.92391634, -3.0144014)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_888my")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(-0.9583226, -0.056957122, 0.2799532, 0, 0.97992474, 0.19936794, -0.2856885, 0.19105878, -0.939084, 0, 0, 0)
+light_color = Color(0.98436075, 0.7020037, 0.5435359, 1)
+shadow_enabled = true
+
+[connection signal="dialogue_finished" from="Peter/DialogueController" to="Peter" method="_on_dialogue_finished"]
+[connection signal="body_entered" from="Peter/Area3D" to="Peter" method="_on_area_3d_body_entered"]
+[connection signal="dialogue_finished" from="ship/DialogueController" to="ship" method="_on_dialogue_finished"]
+[connection signal="body_entered" from="ship/Area3D" to="ship" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
 >>>>>>> Stashed changes
