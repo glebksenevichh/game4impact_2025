@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=4 uid="uid://dd06k8eebp42d"]
+[gd_scene load_steps=28 format=4 uid="uid://dd06k8eebp42d"]
 
 [ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
@@ -12,9 +12,10 @@
 [ext_resource type="PackedScene" uid="uid://bgkox4wpnckkt" path="res://scenes/checkpoint.tscn" id="10_vlwwk"]
 [ext_resource type="Texture2D" uid="uid://c4ner56q4qln" path="res://assets/igloo_0.jpg" id="11_jjf0l"]
 [ext_resource type="PackedScene" uid="uid://0of3l3wpc6wr" path="res://scenes/ice_breakable.tscn" id="11_qc43e"]
+[ext_resource type="PackedScene" uid="uid://bm85ddi7ds27w" path="res://assets/ship.glb" id="13_vj1s7"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
-size = Vector2(200, 220)
+size = Vector2(500, 300)
 subdivide_width = 100
 subdivide_depth = 100
 
@@ -245,3 +246,6 @@ transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 52.405, 15.678143
 
 [node name="Checkpoint2" parent="." instance=ExtResource("10_vlwwk")]
 transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 94.47, 5.107, -1.876)
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("13_vj1s7")]
+transform = Transform3D(1500, 0, 0, 0, 1500, 0, 0, 0, 1500, 146.34477, 0.55884933, -2.6451864)
