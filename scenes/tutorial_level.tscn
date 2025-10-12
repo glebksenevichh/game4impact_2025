@@ -1,12 +1,16 @@
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 [gd_scene load_steps=15 format=3 uid="uid://dd06k8eebp42d"]
 =======
 [gd_scene load_steps=22 format=3 uid="uid://dd06k8eebp42d"]
 >>>>>>> Stashed changes
 =======
 [gd_scene load_steps=22 format=3 uid="uid://dd06k8eebp42d"]
+>>>>>>> Stashed changes
+=======
+[gd_scene load_steps=42 format=4 uid="uid://dd06k8eebp42d"]
 >>>>>>> Stashed changes
 =======
 [gd_scene load_steps=42 format=4 uid="uid://dd06k8eebp42d"]
@@ -22,6 +26,7 @@
 >>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="2_hpxl2"]
+<<<<<<< Updated upstream
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="3_fem2g"]
 [ext_resource type="MeshLibrary" uid="uid://mn233kkvbg3o" path="res://assets/level_blocks.tres" id="4_31kg2"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="6_31kg2"]
@@ -34,6 +39,8 @@
 >>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="2_hpxl2"]
+=======
+>>>>>>> Stashed changes
 [ext_resource type="MeshLibrary" uid="uid://buj5288swa6sp" path="res://assets/level_blocks.tres" id="4_31kg2"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="6_31kg2"]
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="7_31kg2"]
@@ -50,8 +57,11 @@
 [ext_resource type="Texture2D" uid="uid://c4ner56q4qln" path="res://assets/igloo_0.jpg" id="11_jjf0l"]
 [ext_resource type="PackedScene" uid="uid://c0ev4nelxdyio" path="res://scenes/ice_breakable.tscn" id="11_qc43e"]
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 >>>>>>> Stashed changes
 =======
+=======
+>>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://bm85ddi7ds27w" path="res://assets/ship.glb" id="13_vj1s7"]
 [ext_resource type="PackedScene" uid="uid://bhxvjcdb1ibaa" path="res://scenes/bird.tscn" id="14_471vg"]
 [ext_resource type="Script" uid="uid://g3rvedrp60jg" path="res://scenes/PeterController.gd" id="15_0phbf"]
@@ -66,6 +76,9 @@
 [ext_resource type="Script" path="res://scripts/ShipController.gd" id="22_qvjt5"]
 [ext_resource type="Script" uid="uid://djai1p0yh0wol" path="res://scripts/tutorial_level_end.gd" id="24_srty0"]
 [ext_resource type="PackedScene" uid="uid://b5olvq47vmmca" path="res://assets/sign/sign.glb" id="25_888my"]
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
@@ -99,6 +112,7 @@ shader_parameter/WaterOpacity = 1.0
 shader_parameter/FoamGlowIntensity = 0.5
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w7c3h"]
 panorama = ExtResource("3_fem2g")
 
@@ -118,6 +132,8 @@ glow_strength = 0.7
 
 =======
 >>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w40hx"]
 albedo_texture = ExtResource("8_w40hx")
 normal_enabled = true
@@ -132,6 +148,25 @@ size = Vector2(2, 4)
 material = SubResource("StandardMaterial3D_w40hx")
 size = Vector2(2, 2.35)
 >>>>>>> Stashed changes
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_srty0"]
+
+[sub_resource type="Sky" id="Sky_wu84c"]
+sky_material = SubResource("ProceduralSkyMaterial_srty0")
+
+[sub_resource type="Environment" id="Environment_888my"]
+background_mode = 2
+sky = SubResource("Sky_wu84c")
+tonemap_mode = 3
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 3.0
+glow_strength = 0.67
+glow_blend_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7572004, 0.65262693, 0.51844144, 1)
+fog_density = 1.0
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_srty0"]
 
@@ -179,6 +214,7 @@ skeleton = NodePath("")
 surface_material_override/0 = SubResource("ShaderMaterial_3pxpg")
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_mx8sn")
 
@@ -194,6 +230,8 @@ ui = NodePath("../UiFade")
 =======
 >>>>>>> Stashed changes
 
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 [node name="UiFade" parent="." instance=ExtResource("7_31kg2")]
