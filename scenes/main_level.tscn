@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=58 format=4 uid="uid://bl2s54iciqsg3"]
 
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_ndwfr"]
 [ext_resource type="PackedScene" uid="uid://dh6fgyouqnoig" path="res://assets/penguin/sackless_penguin.glb" id="23_ndwfr"]
 [ext_resource type="Script" path="res://scripts/cam_speed_change.gd" id="24_nc5r2"]
+[ext_resource type="PackedScene" uid="uid://cex83mkmegr8" path="res://scenes/ambient_sound_player.tscn" id="26_7sk5s"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(200, 220)
@@ -1237,6 +1238,8 @@ cam = NodePath("../Camera3D")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CamSpeedChange"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2348633, 6.840088, 6.5322876)
 shape = SubResource("BoxShape3D_sjhni")
+
+[node name="AmbientSoundPlayer" parent="." instance=ExtResource("26_7sk5s")]
 
 [connection signal="jumped" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_jumped"]
 [connection signal="sliding_finished" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_sliding_finished"]
