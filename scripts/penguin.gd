@@ -26,14 +26,19 @@ var smooth_normal = Vector3.UP
 var splash
 var checkpoint_position: Vector3
 var has_died = false
+var z_value
 
 func _ready():
 	checkpoint_position = position
 	$XRotator/AnimationPlayer.animation_finished.connect(_on_animation_finished)
 	max_speed = base_speed
 	splash = preload("res://scenes/splash.tscn")
+	z_value = position.z
 
 func _physics_process(delta: float) -> void:
+	# Prevent it from falling off.
+	position.z = z_value
+	
 	# Add the gravity.
 	if not is_on_floor():
 		has_landed = false
