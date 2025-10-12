@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=4 uid="uid://c6jkf78kmh4k0"]
+[gd_scene load_steps=42 format=4 uid="uid://c6jkf78kmh4k0"]
 
 [ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://p5qde50pi2pa" path="res://assets/birdPortraits/Pietre_Talk.png" id="19_qhnon"]
 [ext_resource type="Texture2D" uid="uid://bbpbyxd0r1i5u" path="res://assets/birdPortraits/Pietre_Idle.png" id="20_qvjt5"]
 [ext_resource type="PackedScene" uid="uid://ban5x7a2sxxhd" path="res://assets/boulder.glb" id="21_6jlns"]
+[ext_resource type="Script" uid="uid://bithy8dctdyml" path="res://scripts/boulder.gd" id="22_888my"]
 [ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_qhnon"]
 [ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="22_qvjt5"]
 [ext_resource type="Script" uid="uid://djai1p0yh0wol" path="res://scripts/tutorial_level_end.gd" id="24_srty0"]
@@ -299,21 +300,27 @@ shape = SubResource("BoxShape3D_lhmm1")
 
 [node name="boulder" parent="." instance=ExtResource("21_6jlns")]
 transform = Transform3D(0.25, 0, 0, 0, 0.5, 0, 0, 0, 0.25, -0.6617222, 1.1854467, -21.54308)
+script = ExtResource("22_888my")
 
 [node name="boulder2" parent="." instance=ExtResource("21_6jlns")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.25, 26.201677, -3.8837461, -43.77699)
+script = ExtResource("22_888my")
 
 [node name="boulder3" parent="." instance=ExtResource("21_6jlns")]
 transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 66.52712, -1.0186586, -64.28722)
+script = ExtResource("22_888my")
 
 [node name="boulder4" parent="." instance=ExtResource("21_6jlns")]
 transform = Transform3D(0.6636737, 0, 0.11644611, 0, 0.75, 0, -0.34933832, 0, 0.22122456, 41.43934, -3.8837461, -25.863018)
+script = ExtResource("22_888my")
 
 [node name="boulder5" parent="." instance=ExtResource("21_6jlns")]
 transform = Transform3D(0.8117983, -0.875907, 0, 0.583938, 1.2176974, 0, 0, 0, 0.25, 141.22336, -5.967681, -24.908623)
+script = ExtResource("22_888my")
 
 [node name="boulder6" parent="." instance=ExtResource("21_6jlns")]
 transform = Transform3D(0.25, 0, 0, 0, 0.5, 0, 0, 0, 0.25, 101.31288, -2.8324728, -32.94998)
+script = ExtResource("22_888my")
 
 [node name="ship" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.59125, 2.2779927, 0)
