@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://0of3l3wpc6wr" path="res://scenes/ice_breakable.tscn" id="11_qc43e"]
 [ext_resource type="PackedScene" uid="uid://bm85ddi7ds27w" path="res://assets/ship.glb" id="13_vj1s7"]
 [ext_resource type="PackedScene" path="res://scenes/bird.tscn" id="14_471vg"]
-[ext_resource type="Script" path="res://scenes/PeterController.gd" id="15_0phbf"]
+[ext_resource type="Script" uid="uid://g3rvedrp60jg" path="res://scenes/PeterController.gd" id="15_0phbf"]
 [ext_resource type="PackedScene" uid="uid://dhwib8jooba0f" path="res://scenes/dialogue.tscn" id="16_gnurf"]
 [ext_resource type="Texture2D" uid="uid://cxwnnhwsw7tqa" path="res://assets/birdPortraits/Peng_Talk.png" id="17_2h3h0"]
 [ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="18_6jlns"]
@@ -66,6 +66,14 @@ background_mode = 2
 sky = SubResource("Sky_w8frs")
 ambient_light_source = 3
 ambient_light_color = Color(0.68235296, 0.63529414, 0.3529412, 1)
+tonemap_mode = 3
+tonemap_exposure = 0.75
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.3863391, 0.57038105, 0.80959165, 1)
+fog_density = 1.0
+fog_sky_affect = 0.5
+fog_depth_end = 50.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w40hx"]
 albedo_texture = ExtResource("8_w40hx")
