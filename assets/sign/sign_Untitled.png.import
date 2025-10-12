@@ -2,11 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<< Updated upstream
-uid="uid://cyu33i73532ul"
-=======
-uid="uid://c8gcjjawhphhi"
->>>>>>> Stashed changes
+uid="uid://dpld1g885j8a"
 path.s3tc="res://.godot/imported/sign_Untitled.png-fb85c9bff95854efcf6ee55dcb2b81fa.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
