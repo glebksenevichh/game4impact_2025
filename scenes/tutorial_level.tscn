@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=4 uid="uid://c6jkf78kmh4k0"]
+[gd_scene load_steps=38 format=4 uid="uid://c6jkf78kmh4k0"]
 
 [ext_resource type="Shader" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
 [ext_resource type="PackedScene" uid="uid://dh21xcov0kon6" path="res://scenes/player_camera.tscn" id="1_fem2g"]
@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="18_6jlns"]
 [ext_resource type="Texture2D" uid="uid://p5qde50pi2pa" path="res://assets/birdPortraits/Pietre_Talk.png" id="19_qhnon"]
 [ext_resource type="Texture2D" uid="uid://bbpbyxd0r1i5u" path="res://assets/birdPortraits/Pietre_Idle.png" id="20_qvjt5"]
+[ext_resource type="PackedScene" uid="uid://d4ft3wcxssr57" path="res://scenes/sound_player.tscn" id="21_6jlns"]
+[ext_resource type="PackedScene" uid="uid://cex83mkmegr8" path="res://scenes/ambient_sound_player.tscn" id="22_qhnon"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(500, 300)
@@ -135,6 +137,7 @@ y_min = 4.0
 
 [node name="Penguin" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("6_31kg2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.658244, 2.859478, -1.8757434)
+collision_layer = 3
 floor_snap_length = 0.4
 airbone_speed_increase = 2.0
 jump_velocity = 15.0
@@ -281,6 +284,12 @@ npc_idle = ExtResource("20_qvjt5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Peter/Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61743164, -1.4248657)
 shape = SubResource("BoxShape3D_lhmm1")
+
+[node name="SoundPlayer" parent="." instance=ExtResource("21_6jlns")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.72116, 4.984325, -2.8113222)
+
+[node name="AmbientSoundPlayer" parent="." instance=ExtResource("22_qhnon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.72116, 4.984325, -2.8113222)
 
 [connection signal="dialogue_finished" from="Peter/DialogueController" to="Peter" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="Peter/Area3D" to="Peter" method="_on_area_3d_body_entered"]

@@ -1,14 +1,19 @@
-[gd_scene load_steps=49 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=55 format=4 uid="uid://bl2s54iciqsg3"]
 
 [ext_resource type="PackedScene" uid="uid://dh21xcov0kon6" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
 [ext_resource type="Shader" path="res://scripts/ocean_surface.gdshader" id="2_k5pu3"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="3_iqu8w"]
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="4_5fr2l"]
+[ext_resource type="Script" uid="uid://c0vf3y4nwf0rm" path="res://scenes/penguin_sound_player.gd" id="6_1bmon"]
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="6_2sb77"]
+[ext_resource type="AudioStream" uid="uid://b6ychkj1l3b65" path="res://sounds/jump.wav" id="7_ndwfr"]
 [ext_resource type="Material" uid="uid://swihhxuxo7kg" path="res://textures/dirt.tres" id="7_u2c82"]
+[ext_resource type="PackedScene" uid="uid://c6p4rgbo7k08t" path="res://scenes/boulder.tscn" id="8_1bmon"]
 [ext_resource type="Material" uid="uid://uwolqqwnc563" path="res://textures/rock.tres" id="8_k5pu3"]
+[ext_resource type="AudioStream" uid="uid://ci7pkcusp8so1" path="res://sounds/sliding.wav" id="8_nc5r2"]
 [ext_resource type="Script" uid="uid://b7b3k0l7wj3lk" path="res://scripts/SallyManager.gd" id="9_5fr2l"]
+[ext_resource type="AudioStream" uid="uid://cdfd42jr3m0d1" path="res://sounds/walk.wav" id="9_nc5r2"]
 [ext_resource type="PackedScene" uid="uid://dhwib8jooba0f" path="res://scenes/dialogue.tscn" id="10_2sb77"]
 [ext_resource type="Texture2D" uid="uid://cxwnnhwsw7tqa" path="res://assets/birdPortraits/Peng_Talk.png" id="11_adxub"]
 [ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="12_ff0s2"]
@@ -18,6 +23,7 @@
 [ext_resource type="Script" uid="uid://6skalcxh4tnl" path="res://scripts/bird.gd" id="16_0e4v7"]
 [ext_resource type="Texture2D" uid="uid://bwlwb85dib06v" path="res://assets/low_poly_bird_animated_Image_0.jpg" id="17_6nivd"]
 [ext_resource type="Texture2D" uid="uid://b1qpxi6go41sh" path="res://assets/low_poly_bird_animated_Image_1.jpg" id="18_al56o"]
+[ext_resource type="PackedScene" uid="uid://cex83mkmegr8" path="res://scenes/ambient_sound_player.tscn" id="21_1bmon"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(200, 220)
@@ -520,6 +526,19 @@ acceleration = 14.0
 down_slope_speed_increase_while_sliding = 80.0
 ui = NodePath("../UiFade")
 
+[node name="PenguinSoundPlayer" type="Node3D" parent="Penguin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9392128, -2.8152704, 1.8757434)
+script = ExtResource("6_1bmon")
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="Penguin/PenguinSoundPlayer"]
+stream = ExtResource("7_ndwfr")
+
+[node name="SlideSound" type="AudioStreamPlayer" parent="Penguin/PenguinSoundPlayer"]
+stream = ExtResource("8_nc5r2")
+
+[node name="WalkSound" type="AudioStreamPlayer" parent="Penguin/PenguinSoundPlayer"]
+stream = ExtResource("9_nc5r2")
+
 [node name="UiFade" parent="." instance=ExtResource("6_2sb77")]
 
 [node name="icebergs" type="Node3D" parent="."]
@@ -687,16 +706,8 @@ shape = SubResource("ConcavePolygonShape3D_bq26l")
 
 [node name="boulder" type="Node3D" parent="."]
 
-[node name="boulder" type="MeshInstance3D" parent="boulder"]
-transform = Transform3D(-1.2363291, 0, 15.452884, 0, 10.000001, 0, -11.277917, 0, -1.6940037, 87.992424, 0.8863201, 11.889931)
-mesh = SubResource("ArrayMesh_r5j7p")
-skeleton = NodePath("")
-surface_material_override/0 = ExtResource("8_k5pu3")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="boulder/boulder"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="boulder/boulder/StaticBody3D"]
-shape = SubResource("ConcavePolygonShape3D_5fr2l")
+[node name="boulder" parent="boulder" instance=ExtResource("8_1bmon")]
+transform = Transform3D(-1.236329, 0, 15.452883, 0, 10.000001, 0, -11.277917, 0, -1.694005, 87.992424, 0.8863201, 11.889931)
 
 [node name="boulder2" type="MeshInstance3D" parent="boulder"]
 transform = Transform3D(4.383712, 0, -8.987939, 0, 9.999999, 0, 8.987939, 0, 4.383712, 70.36075, -0.18619442, -0.16501808)
@@ -888,6 +899,13 @@ libraries = {
 [node name="Node3D" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.77478, 26.424519, 0)
 
+[node name="AmbientSoundPlayer" parent="." instance=ExtResource("21_1bmon")]
+
+[connection signal="jumped" from="Penguin" to="Penguin/PenguinSoundPlayer" method="_on_penguin_jumped"]
+[connection signal="sliding_finished" from="Penguin" to="Penguin/PenguinSoundPlayer" method="_on_penguin_sliding_finished"]
+[connection signal="sliding_started" from="Penguin" to="Penguin/PenguinSoundPlayer" method="_on_penguin_sliding_started"]
+[connection signal="walking_finished" from="Penguin" to="Penguin/PenguinSoundPlayer" method="_on_penguin_walking_finished"]
+[connection signal="walking_started" from="Penguin" to="Penguin/PenguinSoundPlayer" method="_on_penguin_walking_started"]
 [connection signal="body_entered" from="Sally/DialogueArea" to="Sally" method="_on_area_3d_body_entered"]
 [connection signal="dialogue_finished" from="Sally/DialogueController" to="Sally" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="Sally/EntryArea" to="Sally" method="_on_entry_area_body_entered"]
