@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://0of3l3wpc6wr" path="res://scenes/ice_breakable.tscn" id="11_qc43e"]
 [ext_resource type="PackedScene" uid="uid://bm85ddi7ds27w" path="res://assets/ship.glb" id="13_vj1s7"]
 [ext_resource type="PackedScene" path="res://scenes/bird.tscn" id="14_471vg"]
-[ext_resource type="Script" uid="uid://g3rvedrp60jg" path="res://scenes/PeterController.gd" id="15_0phbf"]
+[ext_resource type="Script" path="res://scripts/PeterController.gd" id="15_0phbf"]
 [ext_resource type="PackedScene" uid="uid://dhwib8jooba0f" path="res://scenes/dialogue.tscn" id="16_gnurf"]
 [ext_resource type="Texture2D" uid="uid://cxwnnhwsw7tqa" path="res://assets/birdPortraits/Peng_Talk.png" id="17_2h3h0"]
 [ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="18_6jlns"]

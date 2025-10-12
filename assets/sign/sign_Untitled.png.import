@@ -2,34 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:textures/npc-proto.png.import
-uid="uid://cj004e68rq74y"
-path="res://.godot/imported/npc-proto.png-a48be0b0c64f93ebb2c20ae19a03215e.ctex"
-========
-uid="uid://cyu33i73532ul"
-path.s3tc="res://.godot/imported/sign_Untitled.png-fb85c9bff95854efcf6ee55dcb2b81fa.s3tc.ctex"
->>>>>>>> penguin-movement:assets/sign/sign_Untitled.png.import
+uid="uid://cu7pbda533gyc"
+path="res://.godot/imported/sign_Untitled.png-fb85c9bff95854efcf6ee55dcb2b81fa.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "afc57f8075dd6fb088fc7b94554c3615"
+"vram_texture": false
 }
 
 [deps]
 
-<<<<<<<< HEAD:textures/npc-proto.png.import
-source_file="res://textures/npc-proto.png"
-dest_files=["res://.godot/imported/npc-proto.png-a48be0b0c64f93ebb2c20ae19a03215e.ctex"]
-========
 source_file="res://assets/sign/sign_Untitled.png"
-dest_files=["res://.godot/imported/sign_Untitled.png-fb85c9bff95854efcf6ee55dcb2b81fa.s3tc.ctex"]
->>>>>>>> penguin-movement:assets/sign/sign_Untitled.png.import
+dest_files=["res://.godot/imported/sign_Untitled.png-fb85c9bff95854efcf6ee55dcb2b81fa.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -37,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -51,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1
