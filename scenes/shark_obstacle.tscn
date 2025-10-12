@@ -45,7 +45,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.24590164, 0.5, 0.74590164, 1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 44.815, -103.712), Vector3(0, 22.358, -11.989), Vector3(0, -1.455, -2.209), Vector3(0, -23.454, -15.92), Vector3(0, -45.012, -100.647)]
+"values": [Vector3(0, 44.815, -200), Vector3(0, 22.358, -11.989), Vector3(0, -1.455, -2.209), Vector3(0, -23.454, -15.92), Vector3(0, -45.012, -200)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false

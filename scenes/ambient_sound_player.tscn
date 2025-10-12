@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cex83mkmegr8"]
+
+[ext_resource type="Script" uid="uid://dwqyrf5qsnif3" path="res://scripts/ambient_sound_player.gd" id="1_y6iy7"]
+[ext_resource type="AudioStream" uid="uid://b3mbwgt5pm07p" path="res://sounds/ocean.wav" id="2_a3uy3"]
+
+[node name="AmbientSoundPlayer" type="Node3D"]
+script = ExtResource("1_y6iy7")
+audio = ExtResource("2_a3uy3")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+autoplay = true

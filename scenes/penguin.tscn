@@ -279,11 +279,11 @@ value_label = "blend"
 
 [node name="Penguin" type="CharacterBody3D"]
 floor_max_angle = 1.2287118
-floor_snap_length = 0.2
+floor_snap_length = 0.5
 script = ExtResource("1_o7lby")
 jump_velocity = 18.0
 acceleration = 10.0
-down_slope_speed_increase_while_sliding = 40.0
+down_slope_speed_increase_while_sliding = 60.0
 height_to_kill = -10.0
 
 [node name="XRotator" type="Node3D" parent="."]

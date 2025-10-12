@@ -14,7 +14,7 @@ var dialogue = [
 			"text": "i HATE the ice… breaking apart families breaking apart our home\nour home... going going GONE"
 		},
 		{
-			"name": "Me",
+			"name": "Peng",
 			"text": "wait, what's happening? I noticed things seemed different..."
 		},
 		{
@@ -26,7 +26,7 @@ var dialogue = [
 			"text": "i heard... i heard theres an island\nup north up north\nstill cold there... i think... i hope"
 		},
 		{
-			"name": "Me",
+			"name": "Peng",
 			"text": " an island? how far north?"
 		},
 		{
@@ -38,7 +38,7 @@ var dialogue = [
 			"text": "im going NOW actually\ngonna fly up there\ncheck it out yknow?\nyou should come too little penguin"
 		},
 		{
-			"name": "Me",
+			"name": "Peng",
 			"text": "how am I supposed to get there? can't exactly fly..."
 		},
 		{

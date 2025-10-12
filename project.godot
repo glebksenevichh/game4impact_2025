@@ -15,9 +15,10 @@ run/main_scene="uid://c5uhikk06s0md"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
-[dotnet]
+[display]
 
-project/assembly_name="games4impact_2025"
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 
 [editor_plugins]
 

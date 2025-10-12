@@ -505,10 +505,10 @@ tracks/18/path = NodePath("StaticBody3D/CollisionShape3D:disabled")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
-"times": PackedFloat32Array(0, 1.5333333, 4.9206333),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.96666664, 1.2, 4.9206333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [false, true, false]
+"values": [false, false, true, false]
 }
 
 [sub_resource type="Animation" id="Animation_bh423"]
