@@ -9,6 +9,7 @@
 >>>>>>> Stashed changes
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 [ext_resource type="Shader" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
 =======
 [ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
@@ -24,6 +25,9 @@
 =======
 =======
 >>>>>>> Stashed changes
+=======
+[ext_resource type="Shader" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
+>>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="2_hpxl2"]
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="3_fem2g"]
@@ -33,10 +37,15 @@
 [ext_resource type="Texture2D" uid="uid://dqq8f6hvhsm3f" path="res://textures/snow/Snow010A_1K-PNG_Color.png" id="8_w40hx"]
 [ext_resource type="Texture2D" uid="uid://dfm5522cmuh0l" path="res://textures/snow/Snow010A_1K-PNG_NormalGL.png" id="9_vlwwk"]
 [ext_resource type="PackedScene" uid="uid://bgkox4wpnckkt" path="res://scenes/checkpoint.tscn" id="10_vlwwk"]
+<<<<<<< Updated upstream
 [ext_resource type="PackedScene" uid="uid://bhxvjcdb1ibaa" path="res://scenes/bird.tscn" id="11_qc43e"]
 <<<<<<< Updated upstream
 >>>>>>> Stashed changes
 =======
+>>>>>>> Stashed changes
+=======
+[ext_resource type="Texture2D" uid="uid://c4ner56q4qln" path="res://assets/igloo_0.jpg" id="11_jjf0l"]
+[ext_resource type="PackedScene" uid="uid://c0ev4nelxdyio" path="res://scenes/ice_breakable.tscn" id="11_qc43e"]
 >>>>>>> Stashed changes
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
