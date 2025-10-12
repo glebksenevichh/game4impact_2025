@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=57 format=4 uid="uid://bl2s54iciqsg3"]
 
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="3_iqu8w"]
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="4_5fr2l"]
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="6_2sb77"]
+[ext_resource type="PackedScene" uid="uid://nr6ekaqqvpyj" path="res://scenes/penguin_sound_controller.tscn" id="6_ndwfr"]
 [ext_resource type="Material" uid="uid://swihhxuxo7kg" path="res://textures/dirt.tres" id="7_u2c82"]
 [ext_resource type="Material" uid="uid://uwolqqwnc563" path="res://textures/rock.tres" id="8_k5pu3"]
 [ext_resource type="Script" uid="uid://b7b3k0l7wj3lk" path="res://scripts/SallyManager.gd" id="9_5fr2l"]
@@ -23,7 +24,7 @@
 [ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="21_siio1"]
 [ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_ndwfr"]
 [ext_resource type="PackedScene" uid="uid://dh6fgyouqnoig" path="res://assets/penguin/sackless_penguin.glb" id="23_ndwfr"]
-[ext_resource type="Script" uid="uid://bdhslsdia03qw" path="res://scripts/cam_speed_change.gd" id="24_nc5r2"]
+[ext_resource type="Script" path="res://scripts/cam_speed_change.gd" id="24_nc5r2"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(200, 220)
@@ -527,6 +528,9 @@ jump_velocity = 15.0
 acceleration = 14.0
 down_slope_speed_increase_while_sliding = 80.0
 ui = NodePath("../UiFade")
+
+[node name="PenguinSoundController" parent="Penguin" instance=ExtResource("6_ndwfr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.105327606, -2.8760986, 1.8757396)
 
 [node name="UiFade" parent="." instance=ExtResource("6_2sb77")]
 
@@ -1234,6 +1238,11 @@ cam = NodePath("../Camera3D")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2348633, 6.840088, 6.5322876)
 shape = SubResource("BoxShape3D_sjhni")
 
+[connection signal="jumped" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_jumped"]
+[connection signal="sliding_finished" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_sliding_finished"]
+[connection signal="sliding_started" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_sliding_started"]
+[connection signal="walking_finished" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_walking_finished"]
+[connection signal="walking_started" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_walking_started"]
 [connection signal="body_entered" from="Sally/DialogueArea" to="Sally" method="_on_area_3d_body_entered"]
 [connection signal="dialogue_finished" from="Sally/DialogueController" to="Sally" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="Sally/EntryArea" to="Sally" method="_on_entry_area_body_entered"]
