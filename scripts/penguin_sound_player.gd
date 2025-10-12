@@ -26,6 +26,7 @@ func _on_penguin_sliding_finished() -> void:
 
 func _on_penguin_walking_started() -> void:
 	is_walking = true
+	print("walking started")
 	_play_walking_sound()
 
 func _on_penguin_walking_finished() -> void:

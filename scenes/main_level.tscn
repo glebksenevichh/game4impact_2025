@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=54 format=4 uid="uid://bl2s54iciqsg3"]
 
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="3_iqu8w"]
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="4_5fr2l"]
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="6_2sb77"]
+[ext_resource type="PackedScene" uid="uid://nr6ekaqqvpyj" path="res://scenes/penguin_sound_controller.tscn" id="6_ndwfr"]
 [ext_resource type="Material" uid="uid://swihhxuxo7kg" path="res://textures/dirt.tres" id="7_u2c82"]
 [ext_resource type="Material" uid="uid://uwolqqwnc563" path="res://textures/rock.tres" id="8_k5pu3"]
 [ext_resource type="Script" uid="uid://b7b3k0l7wj3lk" path="res://scripts/SallyManager.gd" id="9_5fr2l"]
@@ -18,7 +19,7 @@
 [ext_resource type="Script" uid="uid://6skalcxh4tnl" path="res://scripts/bird.gd" id="16_0e4v7"]
 [ext_resource type="Texture2D" uid="uid://bwlwb85dib06v" path="res://assets/low_poly_bird_animated_Image_0.jpg" id="17_6nivd"]
 [ext_resource type="Texture2D" uid="uid://b1qpxi6go41sh" path="res://assets/low_poly_bird_animated_Image_1.jpg" id="18_al56o"]
-[ext_resource type="PackedScene" path="res://scenes/shark_obstacle.tscn" id="19_6nivd"]
+[ext_resource type="PackedScene" uid="uid://dhavo5grwbwwj" path="res://scenes/shark_obstacle.tscn" id="19_6nivd"]
 [ext_resource type="PackedScene" uid="uid://bgkox4wpnckkt" path="res://scenes/checkpoint.tscn" id="20_al56o"]
 [ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="21_siio1"]
 [ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_ndwfr"]
@@ -515,14 +516,16 @@ environment = SubResource("Environment_mx8sn")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
 transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, -12.928633, 24.717098, 10.502985)
 
-[node name="Penguin" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("1_v3uhd")]
+[node name="Penguin" parent="." instance=ExtResource("1_v3uhd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9392128, 2.8152704, -1.8757434)
 collision_layer = 3
 floor_snap_length = 0.5
-jump_velocity = 15.0
-acceleration = 14.0
-down_slope_speed_increase_while_sliding = 80.0
-ui = NodePath("../UiFade")
+jump_velocity = 9.0
+acceleration = 5.0
+down_slope_speed_increase_while_sliding = 20.0
+height_to_kill = -5.0
+
+[node name="PenguinSoundController" parent="Penguin" instance=ExtResource("6_ndwfr")]
 
 [node name="UiFade" parent="." instance=ExtResource("6_2sb77")]
 
@@ -967,6 +970,11 @@ player_name = "Pen"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2446594, 7.793542, -0.638443)
 shape = SubResource("BoxShape3D_nc5r2")
 
+[connection signal="jumped" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_jumped"]
+[connection signal="sliding_finished" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_sliding_finished"]
+[connection signal="sliding_started" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_sliding_started"]
+[connection signal="walking_finished" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_walking_finished"]
+[connection signal="walking_started" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_walking_started"]
 [connection signal="body_entered" from="Sally/DialogueArea" to="Sally" method="_on_area_3d_body_entered"]
 [connection signal="dialogue_finished" from="Sally/DialogueController" to="Sally" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="Sally/EntryArea" to="Sally" method="_on_entry_area_body_entered"]
