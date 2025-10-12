@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=4 uid="uid://c6jkf78kmh4k0"]
+[gd_scene load_steps=45 format=4 uid="uid://c6jkf78kmh4k0"]
 
 [ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="1_3vde5"]
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
@@ -13,8 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://c4ner56q4qln" path="res://assets/igloo_0.jpg" id="11_jjf0l"]
 [ext_resource type="PackedScene" uid="uid://0of3l3wpc6wr" path="res://scenes/ice_breakable.tscn" id="11_qc43e"]
 [ext_resource type="PackedScene" uid="uid://bm85ddi7ds27w" path="res://assets/ship.glb" id="13_vj1s7"]
-[ext_resource type="PackedScene" path="res://scenes/bird.tscn" id="14_471vg"]
-[ext_resource type="Script" uid="uid://g3rvedrp60jg" path="res://scenes/PeterController.gd" id="15_0phbf"]
+[ext_resource type="PackedScene" uid="uid://bhxvjcdb1ibaa" path="res://scenes/bird.tscn" id="14_471vg"]
+[ext_resource type="Script" uid="uid://g3rvedrp60jg" path="res://scripts/PeterController.gd" id="15_0phbf"]
 [ext_resource type="PackedScene" uid="uid://dhwib8jooba0f" path="res://scenes/dialogue.tscn" id="16_gnurf"]
 [ext_resource type="Texture2D" uid="uid://cxwnnhwsw7tqa" path="res://assets/birdPortraits/Peng_Talk.png" id="17_2h3h0"]
 [ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="18_6jlns"]
@@ -24,6 +24,9 @@
 [ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_qhnon"]
 [ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="22_qvjt5"]
 [ext_resource type="Script" uid="uid://djai1p0yh0wol" path="res://scripts/tutorial_level_end.gd" id="24_srty0"]
+[ext_resource type="PackedScene" uid="uid://cex83mkmegr8" path="res://scenes/ambient_sound_player.tscn" id="25_888my"]
+[ext_resource type="Script" uid="uid://djaye3ka75bs" path="res://scripts/sound_player.gd" id="26_adwlu"]
+[ext_resource type="AudioStream" uid="uid://ct7r5c7jf1kvr" path="res://sounds/boat.wav" id="27_r0rxt"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(500, 300)
@@ -139,6 +142,9 @@ size = Vector3(1, 2.2348633, 6.633667)
 [sub_resource type="BoxShape3D" id="BoxShape3D_qvjt5"]
 size = Vector3(18.530243, 4.645508, 14.281982)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_nc5r2"]
+size = Vector3(5, 5, 8.629395)
+
 [node name="root" type="Node3D"]
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("1_fem2g")]
@@ -150,6 +156,7 @@ y_min = 4.0
 
 [node name="Penguin" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("6_31kg2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.658244, 2.859478, -1.8757434)
+collision_layer = 3
 floor_snap_length = 0.4
 airbone_speed_increase = 2.0
 jump_velocity = 15.0
@@ -341,8 +348,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07810974, -1.1781874, 0)
 shape = SubResource("BoxShape3D_qvjt5")
 debug_color = Color(0.95203096, 1.2513996e-06, 0.5582295, 1)
 
+[node name="AmbientSoundPlayer" parent="." instance=ExtResource("25_888my")]
+
+[node name="SoundPlayer" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113.44452, 5.862999, -2.6818724)
+script = ExtResource("26_adwlu")
+audio = ExtResource("27_r0rxt")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SoundPlayer"]
+
+[node name="Area3D" type="Area3D" parent="SoundPlayer"]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SoundPlayer/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8146973)
+shape = SubResource("BoxShape3D_nc5r2")
+
 [connection signal="dialogue_finished" from="Peter/DialogueController" to="Peter" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="Peter/Area3D" to="Peter" method="_on_area_3d_body_entered"]
 [connection signal="dialogue_finished" from="ship/DialogueController" to="ship" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="ship/Area3D" to="ship" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
+[connection signal="body_entered" from="SoundPlayer/Area3D" to="SoundPlayer" method="_on_area_3d_body_entered"]
