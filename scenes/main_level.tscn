@@ -5,7 +5,7 @@
 [ext_resource type="Shader" path="res://scripts/ocean_surface.gdshader" id="2_k5pu3"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="3_iqu8w"]
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="4_5fr2l"]
-[ext_resource type="Script" uid="uid://c0vf3y4nwf0rm" path="res://scenes/penguin_sound_player.gd" id="6_1bmon"]
+[ext_resource type="Script" uid="uid://c0vf3y4nwf0rm" path="res://scripts/penguin_sound_player.gd" id="6_1bmon"]
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="6_2sb77"]
 [ext_resource type="AudioStream" uid="uid://b6ychkj1l3b65" path="res://sounds/jump.wav" id="7_ndwfr"]
 [ext_resource type="Material" uid="uid://swihhxuxo7kg" path="res://textures/dirt.tres" id="7_u2c82"]

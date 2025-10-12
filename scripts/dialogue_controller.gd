@@ -6,6 +6,8 @@ signal dialogue_finished
 @onready var name_label = $Control/NameLabel
 @onready var player_portrait = $Player
 @onready var npc_portrait = $NPC
+@onready var npc_audio_player = $NPCAudioPlayer
+@onready var player_audio_player = $PlayerAudioPlayer
 
 @export var text_speed: float = 0.05
 @export var line_pause: float = 2
@@ -15,11 +17,19 @@ signal dialogue_finished
 @export var npc_idle: Texture2D
 @export var player_name: String = "Me"
 
+# Audio settings
+@export var player_pitch_min: float = 1.0
+@export var player_pitch_max: float = 1.2
+@export var npc_pitch_min: float = 0.8
+@export var npc_pitch_max: float = 1.0
+@export var blip_interval: int = 2  # Play sound every N characters
+
 var lines: Array = []
 var current_index: int = 0
 var char_index: int = 0
 var timer: float = 0.0	
 var is_typing: bool = false
+var char_count: int = 0  # Track characters for audio timing
 
 func _ready():
 	hide()
@@ -53,7 +63,13 @@ func _process(delta):
 		if timer >= char_speed:
 			timer = 0.0
 			char_index += 1
+			char_count += 1
 			dialogue_label.text = current_text.substr(0, char_index)
+			
+			# Play blip sound every N characters (skip spaces and punctuation)
+			var next_char = current_text[char_index - 1] if char_index > 0 else ""
+			if char_count % blip_interval == 0 and not next_char in [" ", ".", ",", "!", "?", ";", ":", "-"]:
+				play_blip(is_player)
 	
 	elif timer < line_pause:
 		is_typing = false
@@ -70,10 +86,19 @@ func _process(delta):
 		if current_index >= lines.size():
 			hide()
 			lines.clear()
-			dialogue_finished.emit()
+			dialogue_finished.emit() 
 		else:
 			char_index = 0
+			char_count = 0
 			timer = 0.0
+
+func play_blip(is_player: bool):
+	if is_player:
+		player_audio_player.pitch_scale = randf_range(player_pitch_min, player_pitch_max)
+		player_audio_player.play()
+	else:
+		npc_audio_player.pitch_scale = randf_range(npc_pitch_min, npc_pitch_max)
+		npc_audio_player.play()
 
 func get_char_speed(character: String) -> float:
 	match character:
@@ -96,6 +121,10 @@ func _input(event):
 			char_index = lines[current_index]["text"].length()
 			timer = 0.0
 			
+			# Stop audio when skipping
+			player_audio_player.stop()
+			npc_audio_player.stop()
+			
 			# Set to idle when skipping
 			var is_player = (lines[current_index]["name"] == player_name)
 			if is_player:
@@ -110,11 +139,13 @@ func _input(event):
 				dialogue_finished.emit()  
 			else:
 				char_index = 0
+				char_count = 0
 				timer = 0.0
 
 func start(dialogue_lines: Array):
 	lines = dialogue_lines
 	current_index = 0
 	char_index = 0
+	char_count = 0
 	timer = 0.0
 	show()
