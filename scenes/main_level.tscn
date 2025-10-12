@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=53 format=4 uid="uid://bl2s54iciqsg3"]
 
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://b1qpxi6go41sh" path="res://assets/low_poly_bird_animated_Image_1.jpg" id="18_al56o"]
 [ext_resource type="PackedScene" path="res://scenes/shark_obstacle.tscn" id="19_6nivd"]
 [ext_resource type="PackedScene" uid="uid://bgkox4wpnckkt" path="res://scenes/checkpoint.tscn" id="20_al56o"]
+[ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="21_siio1"]
+[ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_ndwfr"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(200, 220)
@@ -489,6 +491,9 @@ _data = {
 &"Unperch": SubResource("Animation_adhdb")
 }
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_nc5r2"]
+size = Vector3(1, 13.839172, 22.89566)
+
 [node name="root" type="Node3D"]
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("1_u2c82")]
@@ -942,7 +947,29 @@ transform = Transform3D(6.045, 0, 0, 0, 6.045, 0, 0, 0, 6.045, 82.847626, 14.742
 transform = Transform3D(-0.14999999, -1.3113416e-08, -5.7320567e-16, 0, -6.556708e-09, 0.15, -1.3113416e-08, 0.14999999, 6.5567085e-09, 198.23888, 3.0800133, 2.9618664)
 time_interval = 2.0
 
+[node name="ending" type="Node3D" parent="."]
+transform = Transform3D(-0.09040685, 0, -12.666718, 0, 0.749, 0, 10.359606, 0, -0.110540695, 231.6221, 0.034362793, 0)
+
+[node name="ending_dialogue" type="Node3D" parent="ending"]
+transform = Transform3D(-0.00084232906, 0, 0.096521415, 0, 1.3351134, 0, -0.07894104, 0, -0.0006889075, 0, 0, 0)
+script = ExtResource("21_siio1")
+
+[node name="DialogueController" parent="ending/ending_dialogue" instance=ExtResource("10_2sb77")]
+player_talking = ExtResource("11_adxub")
+player_idle = ExtResource("12_ff0s2")
+npc_talking = ExtResource("22_ndwfr")
+npc_idle = ExtResource("22_ndwfr")
+player_name = "Pen"
+
+[node name="Area3D" type="Area3D" parent="ending/ending_dialogue"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ending/ending_dialogue/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2446594, 7.793542, -0.638443)
+shape = SubResource("BoxShape3D_nc5r2")
+
 [connection signal="body_entered" from="Sally/DialogueArea" to="Sally" method="_on_area_3d_body_entered"]
 [connection signal="dialogue_finished" from="Sally/DialogueController" to="Sally" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="Sally/EntryArea" to="Sally" method="_on_entry_area_body_entered"]
 [connection signal="timeout" from="Bird/Timer" to="Bird" method="_on_timer_timeout"]
+[connection signal="dialogue_finished" from="ending/ending_dialogue/DialogueController" to="ending/ending_dialogue" method="_on_dialogue_finished"]
+[connection signal="body_entered" from="ending/ending_dialogue/Area3D" to="ending/ending_dialogue" method="_on_area_3d_body_entered"]
