@@ -1,5 +1,6 @@
-[gd_scene load_steps=60 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=70 format=4 uid="uid://bl2s54iciqsg3"]
 
+[ext_resource type="Script" uid="uid://bvmjdsyam0rng" path="res://scenes/main_level.gd" id="1_1irq3"]
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
 [ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="2_k5pu3"]
@@ -25,8 +26,13 @@
 [ext_resource type="Script" uid="uid://dquovltkfunqb" path="res://scenes/ending_controller.gd" id="22_7sk5s"]
 [ext_resource type="PackedScene" uid="uid://bj26qjc0p2v7t" path="res://assets/penguin/sackless_penguin.glb" id="23_ndwfr"]
 [ext_resource type="Texture2D" uid="uid://cd2wo0o08xnci" path="res://assets/penguin/Penguins_Talk.png" id="23_sjhni"]
-[ext_resource type="Script" path="res://scripts/cam_speed_change.gd" id="24_nc5r2"]
+[ext_resource type="Script" uid="uid://cce1nq8ddgsy" path="res://scripts/cam_speed_change.gd" id="24_nc5r2"]
+[ext_resource type="Texture2D" uid="uid://cixbiammvxvas" path="res://assets/penguin/PengSack_Talk.png" id="25_3iae7"]
+[ext_resource type="Texture2D" uid="uid://dg8320q0jmxi4" path="res://assets/penguin/PengSack_Idle.png" id="26_cycrt"]
 [ext_resource type="Script" uid="uid://dqcxndey1sapm" path="res://scripts/camera_follow_trigger.gd" id="27_cssx7"]
+[ext_resource type="Texture2D" uid="uid://did3on0nrprul" path="res://assets/2D Skybox/skybox_Background.png" id="29_iycfq"]
+[ext_resource type="Texture2D" uid="uid://cpallrd7pbsyt" path="res://assets/2D Skybox/skybox_Sky.png" id="30_c88u2"]
+[ext_resource type="Texture2D" uid="uid://dtebxk47kbgys" path="res://assets/2D Skybox/skybox_Foreground.png" id="30_rcrbw"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(200, 220)
@@ -42,7 +48,7 @@ seamless = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3pxpg"]
 render_priority = 0
 shader = ExtResource("2_k5pu3")
-shader_parameter/albedo = Color(0.0030197538, 0.274413, 0.42986482, 1)
+shader_parameter/albedo = Color(0.55189335, 0.80178875, 0.9982882, 1)
 shader_parameter/water_texture1 = ExtResource("3_iqu8w")
 shader_parameter/water_texture2 = ExtResource("3_iqu8w")
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_jvqv0")
@@ -505,10 +511,31 @@ size = Vector3(3.4697266, 14.680176, 19.664185)
 [sub_resource type="BoxShape3D" id="BoxShape3D_1irq3"]
 size = Vector3(4.425293, 12.110809, 12.177307)
 
+[sub_resource type="QuadMesh" id="QuadMesh_iycfq"]
+size = Vector2(1920, 483)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcrbw"]
+render_priority = -10
+transparency = 1
+depth_draw_mode = 1
+albedo_texture = ExtResource("29_iycfq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gr2jy"]
+albedo_texture = ExtResource("30_c88u2")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c88u2"]
+render_priority = -10
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+depth_draw_mode = 1
+albedo_texture = ExtResource("30_rcrbw")
+
 [node name="root" type="Node3D"]
+script = ExtResource("1_1irq3")
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("1_u2c82")]
-transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 2.513012, 4.984672, 10.000004)
+transform = Transform3D(1, 0, 0, 0, 0.99951804, -0.031044407, 0, 0.031044407, 0.99951804, 1.3885577, 6.647072, 12.898047)
 follow_target = NodePath("../Penguin")
 follow_speed = 15.0
 x_max = 485.705
@@ -520,14 +547,27 @@ mesh = SubResource("PlaneMesh_mymsq")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("ShaderMaterial_3pxpg")
 
+[node name="ocean2" type="MeshInstance3D" parent="."]
+transform = Transform3D(4.178195, 0, 0, 0, 2, 0, 0, 0, 2, -411.84903, 0, -152.13065)
+mesh = SubResource("PlaneMesh_mymsq")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_3pxpg")
+
+[node name="ocean3" type="MeshInstance3D" parent="."]
+transform = Transform3D(4.178195, 0, 0, 0, 2, 0, 0, 0, 2, 1092.2311, 0, -152.13065)
+mesh = SubResource("PlaneMesh_mymsq")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_3pxpg")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_mx8sn")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
-transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, -12.928633, 24.717098, 10.502985)
+transform = Transform3D(0.92906886, 0.24895471, 0.27359194, -0.3420933, 0.8596425, 0.37945616, -0.14072385, -0.44613487, 0.8838328, -12.928633, 24.717098, 10.502985)
+shadow_enabled = true
 
 [node name="Penguin" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("1_v3uhd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33952713, 2.3049502, -1.8757396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4639814, 3.96735, -1.8757396)
 collision_layer = 3
 floor_snap_length = 0.5
 jump_velocity = 15.0
@@ -1093,8 +1133,8 @@ transform = Transform3D(-0.00084232906, 0, 0.096521415, 0, 1.3351134, 0, -0.0789
 script = ExtResource("21_siio1")
 
 [node name="DialogueController" parent="ending/ending_dialogue" instance=ExtResource("10_2sb77")]
-player_talking = ExtResource("11_adxub")
-player_idle = ExtResource("12_ff0s2")
+player_talking = ExtResource("25_3iae7")
+player_idle = ExtResource("26_cycrt")
 npc_talking = ExtResource("23_sjhni")
 npc_idle = ExtResource("23_sjhni")
 player_name = "Pen"
@@ -1252,6 +1292,89 @@ cam = NodePath("../Camera3D")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CameraFollowTrigger"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7126465, 4.11882, -2.6695862)
 shape = SubResource("BoxShape3D_1irq3")
+
+[node name="Node3D3" type="Node3D" parent="."]
+
+[node name="Background" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -447.1043, 128.2922, -362.2919)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_rcrbw")
+
+[node name="Background4" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(1.689365, 0, 0, 0, 1.998307, 0, 0, 0, 0.75, -115.062195, 234.82574, -760.9083)
+material_override = SubResource("StandardMaterial3D_gr2jy")
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_rcrbw")
+
+[node name="Background2" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 987.4484, 123.25224, -367.877)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_rcrbw")
+
+[node name="Background3" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(1.5816793, 0, 0, 0, 1.714596, 0, 0, 0, 1.0733981, 530.2186, 260.82645, -702.6373)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_rcrbw")
+
+[node name="Background5" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(1.5816793, 0, 0, 0, 1.714596, 0, 0, 0, 1.0733981, 1830.7896, 260.82645, -702.6373)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_rcrbw")
+
+[node name="Node3D2" type="Node3D" parent="."]
+transform = Transform3D(0.27, 0, 0, 0, 0.184, 0, 0, 0, 0.27, 18.62358, 4.4413967, 0)
+
+[node name="Foreground" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(0.25000003, 0, 0, 0, 0.25000003, 0, 0, 0, 0.25000003, 297.27258, 32.446648, -120.67728)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_c88u2")
+
+[node name="Foreground2" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 760.23206, 32.44664, -120.505585)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_c88u2")
+
+[node name="Foreground3" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -178.00732, 32.44664, -120.505585)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_c88u2")
+
+[node name="Foreground4" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(0.3406612, 0, 0, 0, 0.36479393, 0, 0, 0, 0.25000012, 509.4351, 32.446655, -576.3318)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_c88u2")
+
+[node name="Foreground5" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(0.34066117, 0, 0, 0, 0.36479393, 0, 0, 0, 0.25000012, 1140.2844, 32.446655, -576.1601)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_c88u2")
+
+[node name="Foreground6" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(0.34066117, 0, 0, 0, 0.36479393, 0, 0, 0, 0.25000012, -138.20256, 32.446655, -576.1601)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_iycfq")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_c88u2")
 
 [connection signal="jumped" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_jumped"]
 [connection signal="sliding_finished" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_sliding_finished"]

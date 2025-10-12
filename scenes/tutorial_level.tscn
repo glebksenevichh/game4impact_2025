@@ -17,8 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://bhxvjcdb1ibaa" path="res://scenes/bird.tscn" id="14_471vg"]
 [ext_resource type="Script" path="res://scripts/PeterController.gd" id="15_0phbf"]
 [ext_resource type="PackedScene" uid="uid://dhwib8jooba0f" path="res://scenes/dialogue.tscn" id="16_gnurf"]
-[ext_resource type="Texture2D" uid="uid://cxwnnhwsw7tqa" path="res://assets/birdPortraits/Peng_Talk.png" id="17_2h3h0"]
-[ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="18_6jlns"]
 [ext_resource type="Texture2D" uid="uid://p5qde50pi2pa" path="res://assets/birdPortraits/Pietre_Talk.png" id="19_qhnon"]
 [ext_resource type="Texture2D" uid="uid://bbpbyxd0r1i5u" path="res://assets/birdPortraits/Pietre_Idle.png" id="20_qvjt5"]
 [ext_resource type="PackedScene" uid="uid://ban5x7a2sxxhd" path="res://assets/boulder.glb" id="21_6jlns"]
@@ -26,6 +24,8 @@
 [ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_qhnon"]
 [ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="22_qvjt5"]
 [ext_resource type="Script" uid="uid://djai1p0yh0wol" path="res://scripts/tutorial_level_end.gd" id="24_srty0"]
+[ext_resource type="Texture2D" uid="uid://cixbiammvxvas" path="res://assets/penguin/PengSack_Talk.png" id="25_r0rxt"]
+[ext_resource type="Texture2D" uid="uid://dg8320q0jmxi4" path="res://assets/penguin/PengSack_Idle.png" id="26_r3rh7"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(500, 300)
@@ -64,18 +64,19 @@ panorama = ExtResource("3_fem2g")
 sky_material = SubResource("PanoramaSkyMaterial_w7c3h")
 
 [sub_resource type="Environment" id="Environment_mx8sn"]
-background_mode = 2
+background_mode = 1
+background_color = Color(0.89915276, 0.8527769, 0.74931353, 1)
 sky = SubResource("Sky_w8frs")
 ambient_light_source = 3
-ambient_light_color = Color(0.68235296, 0.63529414, 0.3529412, 1)
+ambient_light_color = Color(0.73431134, 0.6862335, 0.39751947, 1)
 tonemap_mode = 3
 tonemap_exposure = 0.75
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.3863391, 0.57038105, 0.80959165, 1)
+fog_light_color = Color(0.9241399, 0.7785545, 0.519926, 1)
 fog_density = 1.0
 fog_sky_affect = 0.5
-fog_depth_end = 50.0
+fog_depth_end = 200.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w40hx"]
 albedo_texture = ExtResource("8_w40hx")
@@ -139,7 +140,7 @@ data = PackedVector3Array(-0.8422, -0.3967, -0.19049999, -0.9208, -0.3885, -0.22
 size = Vector3(1, 2.2348633, 6.633667)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qvjt5"]
-size = Vector3(18.530243, 4.645508, 14.281982)
+size = Vector3(18.530243, 9.067383, 14.281982)
 
 [node name="root" type="Node3D"]
 
@@ -153,6 +154,7 @@ y_min = 4.0
 
 [node name="Penguin" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("6_31kg2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.658244, 2.859478, -1.8757434)
+collision_layer = 3
 floor_snap_length = 0.4
 jump_velocity = 15.0
 acceleration = 14.0
@@ -172,7 +174,9 @@ surface_material_override/0 = SubResource("ShaderMaterial_3pxpg")
 environment = SubResource("Environment_mx8sn")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
-transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, -12.928633, 24.717098, 10.502985)
+transform = Transform3D(0.5180762, 0.84749097, -0.115568645, 0.70930624, -0.35017905, 0.6117673, 0.4779976, -0.39891562, -0.7825502, -12.928633, 24.717098, 10.502985)
+light_color = Color(1, 0.7490196, 0, 1)
+shadow_enabled = true
 
 [node name="UiFade" parent="." instance=ExtResource("7_31kg2")]
 
@@ -292,8 +296,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.058814, 1.9401917, 0)
 script = ExtResource("15_0phbf")
 
 [node name="DialogueController" parent="Peter" instance=ExtResource("16_gnurf")]
-player_talking = ExtResource("17_2h3h0")
-player_idle = ExtResource("18_6jlns")
+player_talking = ExtResource("25_r0rxt")
+player_idle = ExtResource("26_r3rh7")
 npc_talking = ExtResource("19_qhnon")
 npc_idle = ExtResource("20_qvjt5")
 
@@ -332,8 +336,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.59125, 2.2779927, 0)
 script = ExtResource("22_qvjt5")
 
 [node name="DialogueController" parent="ship" instance=ExtResource("16_gnurf")]
-player_talking = ExtResource("17_2h3h0")
-player_idle = ExtResource("18_6jlns")
+player_talking = ExtResource("25_r0rxt")
+player_idle = ExtResource("26_r3rh7")
 npc_talking = ExtResource("22_qhnon")
 npc_idle = ExtResource("22_qhnon")
 player_name = "Pen"
@@ -346,10 +350,11 @@ shape = SubResource("BoxShape3D_lhmm1")
 
 [node name="Area3D" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.9405, 0, -4.092285)
+collision_mask = 2
 script = ExtResource("24_srty0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07810974, -1.1781874, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07810974, 1.0327501, 0)
 shape = SubResource("BoxShape3D_qvjt5")
 debug_color = Color(0.95203096, 1.2513996e-06, 0.5582295, 1)
 
