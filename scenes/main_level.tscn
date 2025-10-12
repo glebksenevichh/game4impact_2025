@@ -519,7 +519,6 @@ transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.866
 [node name="Penguin" parent="." instance=ExtResource("1_v3uhd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9392128, 2.8152704, -1.8757434)
 collision_layer = 3
-floor_snap_length = 0.5
 jump_velocity = 9.0
 acceleration = 5.0
 down_slope_speed_increase_while_sliding = 20.0
