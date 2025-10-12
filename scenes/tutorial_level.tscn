@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_fem2g"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="2_hpxl2"]
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="3_fem2g"]
-[ext_resource type="PackedScene" uid="uid://nr6ekaqqvpyj" path="res://scenes/penguin_sound_controller.tscn" id="3_whusg"]
+[ext_resource type="PackedScene" path="res://scenes/penguin_sound_controller.tscn" id="3_whusg"]
 [ext_resource type="MeshLibrary" uid="uid://buj5288swa6sp" path="res://assets/level_blocks.tres" id="4_31kg2"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="6_31kg2"]
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="7_31kg2"]
@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://0of3l3wpc6wr" path="res://scenes/ice_breakable.tscn" id="11_qc43e"]
 [ext_resource type="PackedScene" uid="uid://bm85ddi7ds27w" path="res://assets/ship.glb" id="13_vj1s7"]
 [ext_resource type="PackedScene" uid="uid://bhxvjcdb1ibaa" path="res://scenes/bird.tscn" id="14_471vg"]
-[ext_resource type="Script" uid="uid://g3rvedrp60jg" path="res://scripts/PeterController.gd" id="15_0phbf"]
+[ext_resource type="Script" path="res://scripts/PeterController.gd" id="15_0phbf"]
 [ext_resource type="PackedScene" uid="uid://dhwib8jooba0f" path="res://scenes/dialogue.tscn" id="16_gnurf"]
 [ext_resource type="Texture2D" uid="uid://cxwnnhwsw7tqa" path="res://assets/birdPortraits/Peng_Talk.png" id="17_2h3h0"]
 [ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="18_6jlns"]
@@ -154,8 +154,8 @@ y_min = 4.0
 [node name="Penguin" parent="." instance=ExtResource("6_31kg2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.658244, 2.859478, -1.8757434)
 floor_snap_length = 0.4
-jump_velocity = 9.0
-acceleration = 5.0
+jump_velocity = 15.0
+acceleration = 14.0
 down_slope_speed_increase_while_sliding = 20.0
 height_to_kill = -5.0
 

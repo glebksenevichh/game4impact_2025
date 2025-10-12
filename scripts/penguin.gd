@@ -186,7 +186,7 @@ func _on_animation_finished(anim_name: String):
 func _die():
 	if !has_died:
 		has_died = true
-		ui.full_fade()
+ 		ui.full_fade()
 		$DeathTimer.start()
 
 func _on_death_timer_timeout() -> void:
