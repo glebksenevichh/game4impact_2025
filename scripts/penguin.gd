@@ -1,12 +1,6 @@
 class_name Penguin
 extends CharacterBody3D
 
-signal jumped
-signal sliding_started
-signal sliding_finished
-signal walking_started
-signal walking_finished
-
 @export var base_speed = 5.0
 @export var airbone_speed_increase = 5.0
 @export var jump_velocity = 9.0
@@ -32,34 +26,28 @@ var smooth_normal = Vector3.UP
 var splash
 var checkpoint_position: Vector3
 var has_died = false
-var was_walking = false 
-var was_sliding = false
+var z_value
 
 func _ready():
 	checkpoint_position = position
 	$XRotator/AnimationPlayer.animation_finished.connect(_on_animation_finished)
 	max_speed = base_speed
 	splash = preload("res://scenes/splash.tscn")
+	z_value = position.z
 
 func _physics_process(delta: float) -> void:
+	# Prevent it from falling off.
+	position.z = z_value
+	
 	# Add the gravity.
 	if not is_on_floor():
 		has_landed = false
 		velocity += get_gravity() * 3 * delta
-		# Stop walking sound when leaving ground
-		if was_walking:
-			walking_finished.emit()
-			was_walking = false
-		# Stop sliding sound when leaving ground
-		if was_sliding:
-			sliding_finished.emit()
-			was_sliding = false
 	
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
 		is_sliding = false
-		jumped.emit()
 		if !is_sliding:
 			$XRotator/AnimationTree.active = false
 			$XRotator/AnimationPlayer.play("jump")
@@ -76,36 +64,14 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, max_speed * direction, acceleration * delta)
 		target_rotation_z = 180 * (direction + 1.0) / 2.0
 		target_rotation_y = 180 * (direction + 1.0) / 2.0
-		# Only start walking if on floor and wasn't walking before
-		if is_on_floor() and not was_walking and not is_sliding:
-			walking_started.emit()
-			was_walking = true
 	else:
 		velocity.x = move_toward(velocity.x, 0, acceleration * delta)
-		# Only stop walking if was walking before
-		if was_walking:
-			walking_finished.emit()
-			was_walking = false
 	
 	# Manage sliding controls
 	if Input.is_action_just_pressed("slide"):
 		if is_on_floor():
 			is_sliding = true
-			if was_walking:
-				walking_finished.emit()
-				was_walking = false
-			sliding_started.emit()
-			was_sliding = true
-	
 	if Input.is_action_just_released("slide"):
-		is_sliding = false
-		if was_sliding:
-			sliding_finished.emit()
-			was_sliding = false
-	
-	# Stop sliding sound if left ground while sliding
-	if not is_on_floor() and is_sliding:
-		sliding_finished.emit()
 		is_sliding = false
 	
 	# Handle blending between idle, waddle, and slide animations.
