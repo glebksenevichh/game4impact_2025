@@ -1,17 +1,19 @@
 [gd_scene load_steps=17 format=3 uid="uid://0of3l3wpc6wr"]
 
 [ext_resource type="PackedScene" uid="uid://cxagu00ohvxvm" path="res://assets/breakable/ice break.glb" id="1_fkou5"]
-[ext_resource type="Script" path="res://scripts/ice_break.gd" id="2_byhkw"]
+[ext_resource type="Script" uid="uid://bbxs6adllwldb" path="res://scripts/ice_break.gd" id="2_byhkw"]
 [ext_resource type="Texture2D" uid="uid://dqq8f6hvhsm3f" path="res://textures/snow/Snow010A_1K-PNG_Color.png" id="3_or763"]
 [ext_resource type="Texture2D" uid="uid://dfm5522cmuh0l" path="res://textures/snow/Snow010A_1K-PNG_NormalGL.png" id="4_82atg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cl36v"]
+albedo_color = Color(0.5636708, 0.6036592, 0.69478667, 1)
 albedo_texture = ExtResource("3_or763")
 normal_enabled = true
 normal_scale = 7.0
 normal_texture = ExtResource("4_82atg")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_or763"]
+albedo_color = Color(0.5647059, 0.6039216, 0.69411767, 1)
 albedo_texture = ExtResource("3_or763")
 normal_enabled = true
 normal_scale = 7.0
@@ -19,24 +21,28 @@ normal_texture = ExtResource("4_82atg")
 bent_normal_texture = ExtResource("4_82atg")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_82atg"]
+albedo_color = Color(0.5647059, 0.6039216, 0.69411767, 1)
 albedo_texture = ExtResource("3_or763")
 normal_enabled = true
 normal_scale = 7.0
 normal_texture = ExtResource("4_82atg")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbivh"]
+albedo_color = Color(0.5647059, 0.6039216, 0.69411767, 1)
 albedo_texture = ExtResource("3_or763")
 normal_enabled = true
 normal_scale = 7.0
 normal_texture = ExtResource("4_82atg")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y7lmv"]
+albedo_color = Color(0.5647059, 0.6039216, 0.69411767, 1)
 albedo_texture = ExtResource("3_or763")
 normal_enabled = true
 normal_scale = 7.0
 normal_texture = ExtResource("4_82atg")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gygoa"]
+albedo_color = Color(0.5647059, 0.6039216, 0.69411767, 1)
 albedo_texture = ExtResource("3_or763")
 normal_enabled = true
 normal_scale = 7.0
