@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cw0ryrq5bqgl1"]
+
+[ext_resource type="PackedScene" uid="uid://bg2clfrpasm6i" path="res://assets/penguin/low_poly_emperor_penguin.glb" id="1_mqjok"]
+
+[node name="Ending" type="Node3D"]
+
+[node name="low_poly_emperor_penguin" parent="." instance=ExtResource("1_mqjok")]
