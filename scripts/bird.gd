@@ -15,14 +15,14 @@ var pos
 func _ready():
 	pos = perch_position
 
-func _enter():
-	$Timer2.start(5)
+func enter():
+	$Timer.start(5)
 	position = start_position
 	look_at(perch_position, basis.y, true)
 	$AnimationPlayer.play("Fly")
 	flying_to_perch = true
 
-func _leave():
+func leave():
 	flying_to_perch = false
 	$AnimationPlayer.play("Unperch")
 	flying_to_end = true

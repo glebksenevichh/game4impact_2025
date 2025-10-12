@@ -1,20 +1,8 @@
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-[gd_scene load_steps=24 format=3 uid="uid://b4t5j052rfyjg"]
-=======
-[gd_scene load_steps=23 format=3 uid="uid://b4t5j052rfyjg"]
->>>>>>> Stashed changes
-=======
-[gd_scene load_steps=23 format=3 uid="uid://b4t5j052rfyjg"]
->>>>>>> Stashed changes
-=======
-[gd_scene load_steps=23 format=3 uid="uid://bqi6ukmyf3452"]
->>>>>>> Stashed changes
+[gd_scene load_steps=23 format=3 uid="uid://c5uhikk06s0md"]
 
 [ext_resource type="PackedScene" uid="uid://bg2clfrpasm6i" path="res://assets/penguin/low_poly_emperor_penguin.glb" id="1_l6cm7"]
 [ext_resource type="Script" uid="uid://jup7n8vhavtr" path="res://scripts/main_menu.gd" id="1_lgwnu"]
-[ext_resource type="Shader" path="res://scripts/ocean_surface.gdshader" id="1_wu84c"]
+[ext_resource type="Shader" uid="uid://ohen5nybx1p6" path="res://scripts/ocean_surface.gdshader" id="1_wu84c"]
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="2_8ln24"]
 [ext_resource type="Material" uid="uid://18d55re03p3k" path="res://assets/snow_main_menu.tres" id="2_ekxnf"]
 [ext_resource type="PackedScene" uid="uid://bm85ddi7ds27w" path="res://assets/ship.glb" id="5_8ln24"]

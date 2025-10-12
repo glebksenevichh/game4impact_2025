@@ -1,0 +1,17 @@
+[gd_scene load_steps=7 format=3 uid="uid://bnpa5b1oag1im"]
+
+[ext_resource type="Script" uid="uid://cmtoyd00y3d35" path="res://scenes/dialogue_test.gd" id="1_se20b"]
+[ext_resource type="PackedScene" uid="uid://dhwib8jooba0f" path="res://scenes/dialogue.tscn" id="2_86saq"]
+[ext_resource type="Texture2D" uid="uid://cxwnnhwsw7tqa" path="res://assets/birdPortraits/Peng_Talk.png" id="3_bsenj"]
+[ext_resource type="Texture2D" uid="uid://bfsudm8s2q7ek" path="res://assets/birdPortraits/Peng_Idle.png" id="4_6hlmo"]
+[ext_resource type="Texture2D" uid="uid://p5qde50pi2pa" path="res://assets/birdPortraits/Pietre_Talk.png" id="5_fhgb8"]
+[ext_resource type="Texture2D" uid="uid://bbpbyxd0r1i5u" path="res://assets/birdPortraits/Pietre_Idle.png" id="6_nxsho"]
+
+[node name="dialogue_test" type="Node3D"]
+script = ExtResource("1_se20b")
+
+[node name="DialogueController" parent="." instance=ExtResource("2_86saq")]
+player_talking = ExtResource("3_bsenj")
+player_idle = ExtResource("4_6hlmo")
+npc_talking = ExtResource("5_fhgb8")
+npc_idle = ExtResource("6_nxsho")
