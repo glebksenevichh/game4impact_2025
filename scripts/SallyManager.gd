@@ -48,3 +48,8 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		
 func _on_dialogue_finished():
 	get_tree().paused = false
+	get_parent().get_node("Bird").leave()
+
+func _on_entry_area_body_entered(body: Node3D) -> void:
+	if not entered:
+		get_parent().get_node("Bird").enter()
