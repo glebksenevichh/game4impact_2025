@@ -12,7 +12,7 @@ var extra: float
 func _ready():
 	displacement = position - follow_target.position
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if follow_target.velocity.x > 0:
 		extra = 2
 	if follow_target.velocity.x < 0:
