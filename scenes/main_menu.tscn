@@ -40,8 +40,8 @@ shader_parameter/wave_strength = 0.7
 shader_parameter/wave_scale = 1.08
 shader_parameter/pixelation_level = 256
 shader_parameter/FoamSize = 0.735
-shader_parameter/WaterOpacity = -0.415
-shader_parameter/FoamGlowIntensity = 5.26
+shader_parameter/WaterOpacity = 0.85
+shader_parameter/FoamGlowIntensity = 0.5
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wu84c"]
 
@@ -51,10 +51,10 @@ sky_material = SubResource("ProceduralSkyMaterial_wu84c")
 [sub_resource type="Environment" id="Environment_vue75"]
 background_mode = 2
 sky = SubResource("Sky_wu84c")
-tonemap_mode = 3
+tonemap_mode = 0
 glow_enabled = true
 glow_normalized = true
-glow_intensity = 3.0
+glow_intensity = 0.8
 glow_strength = 0.67
 glow_blend_mode = 0
 fog_enabled = true

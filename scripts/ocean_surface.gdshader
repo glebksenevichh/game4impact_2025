@@ -14,7 +14,6 @@ uniform float wave_strength = 1.0;
 uniform float wave_scale = 0.02;
 uniform int pixelation_level = 64;
 uniform float FoamSize = 0.5;
-uniform sampler2D DepthTexture : hint_depth_texture; 
 uniform float WaterOpacity = 1.0;
 uniform float FoamGlowIntensity = 0.5;
 
@@ -39,17 +38,16 @@ void fragment() {
     vec4 water_color2 = texture(water_texture2, scrolledUV2);
     vec4 blended_water_color = mix(water_color1, water_color2, blend_factor);
 
-    float depthValue = texture(DepthTexture, SCREEN_UV).r;
-    vec4 worldPosition = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, depthValue, 1.0);
-    worldPosition.xyz /= worldPosition.w;
-    float foamEffect = clamp(1.0 - smoothstep(worldPosition.z + FoamSize, worldPosition.z, VERTEX.z), 0.0, 1.0);
-    float foamOpacity = 1.0 - foamEffect;
-    float foamEffectRounded = round(foamOpacity);
-    float finalOpacity = foamEffectRounded + WaterOpacity;
-	
+    // Foam based on noise instead of depth texture (gl_compatibility friendly)
+    vec2 foam_uv = UV * 4.0 + vec2(TIME * 0.02, TIME * 0.01);
+    float foam_noise = texture(noise_texture, foam_uv).r;
+    float edge_factor = smoothstep(0.0, FoamSize, UV.y) * smoothstep(0.0, FoamSize, 1.0 - UV.y);
+    float foam = step(0.65, foam_noise * (1.0 - edge_factor));
+    float finalOpacity = max(foam, WaterOpacity);
+
     ALBEDO = blended_water_color.rgb * albedo;
-    ALPHA = finalOpacity;
-    EMISSION = vec3(foamEffectRounded) * FoamGlowIntensity;
+    ALPHA = clamp(finalOpacity, 0.0, 1.0);
+    EMISSION = vec3(foam) * FoamGlowIntensity;
     METALLIC = 0.0;
     ROUGHNESS = 1.0;
 }
