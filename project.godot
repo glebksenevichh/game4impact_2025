@@ -10,15 +10,16 @@ config_version=5
 
 [application]
 
-config/name="games4impact_2025"
-run/main_scene="uid://c5uhikk06s0md"
+config/name="Fight Or Flight"
+run/main_scene="uid://bqi6ukmyf3452"
 config/features=PackedStringArray("4.5", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://dt2iobqlee7vr"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode=3
 
 [editor_plugins]
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=4 uid="uid://bl2s54iciqsg3"]
+[gd_scene load_steps=62 format=4 uid="uid://bl2s54iciqsg3"]
 
 [ext_resource type="PackedScene" uid="uid://ku72w8txyww1" path="res://scenes/player_camera.tscn" id="1_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dxyuw3f7af8a1" path="res://scenes/penguin.tscn" id="1_v3uhd"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://8cs1auj028g4" path="res://textures/world/clear+sea+water-2048x2048.png" id="3_iqu8w"]
 [ext_resource type="Texture2D" uid="uid://ckp2d0ttwnq1" path="res://textures/world/placeholder_sky.hdr" id="4_5fr2l"]
 [ext_resource type="PackedScene" uid="uid://c55m4x2520f0f" path="res://scenes/ui_fade.tscn" id="6_2sb77"]
+[ext_resource type="PackedScene" uid="uid://nr6ekaqqvpyj" path="res://scenes/penguin_sound_controller.tscn" id="7_cssx7"]
 [ext_resource type="Material" uid="uid://swihhxuxo7kg" path="res://textures/dirt.tres" id="7_u2c82"]
 [ext_resource type="Material" uid="uid://uwolqqwnc563" path="res://textures/rock.tres" id="8_k5pu3"]
 [ext_resource type="Script" uid="uid://b7b3k0l7wj3lk" path="res://scripts/SallyManager.gd" id="9_5fr2l"]
@@ -20,10 +21,16 @@
 [ext_resource type="Texture2D" uid="uid://b1qpxi6go41sh" path="res://assets/low_poly_bird_animated_Image_1.jpg" id="18_al56o"]
 [ext_resource type="PackedScene" uid="uid://dhavo5grwbwwj" path="res://scenes/shark_obstacle.tscn" id="19_6nivd"]
 [ext_resource type="PackedScene" uid="uid://bgkox4wpnckkt" path="res://scenes/checkpoint.tscn" id="20_al56o"]
-[ext_resource type="Script" uid="uid://bws02bi2thgn0" path="res://scripts/ShipController.gd" id="21_siio1"]
-[ext_resource type="Texture2D" uid="uid://dtf11ktefs1d6" path="res://textures/ship.png" id="22_ndwfr"]
+[ext_resource type="Script" uid="uid://cefsocp7u2eae" path="res://scripts/EndingController.gd" id="23_iycfq"]
 [ext_resource type="PackedScene" uid="uid://dh6fgyouqnoig" path="res://assets/penguin/sackless_penguin.glb" id="23_ndwfr"]
+[ext_resource type="Texture2D" uid="uid://cqmajua8tsqe7" path="res://assets/birdPortraits/PengSack_Talk.png" id="24_iycfq"]
 [ext_resource type="Script" uid="uid://bdhslsdia03qw" path="res://scripts/cam_speed_change.gd" id="24_nc5r2"]
+[ext_resource type="Texture2D" uid="uid://dt2iobqlee7vr" path="res://assets/birdPortraits/PengSack_Idle.png" id="25_rcrbw"]
+[ext_resource type="PackedScene" uid="uid://hpg5sf4b3t8w" path="res://assets/iceberg.glb" id="25_sjhni"]
+[ext_resource type="PackedScene" uid="uid://b50i2p0oedmpp" path="res://assets/sign/shark_sign.glb" id="26_7sk5s"]
+[ext_resource type="Texture2D" uid="uid://noslhrbwcwji" path="res://assets/birdPortraits/Penguins_Talk.png" id="26_c88u2"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_sjhni"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mymsq"]
 size = Vector2(200, 220)
@@ -39,7 +46,7 @@ seamless = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3pxpg"]
 render_priority = 0
 shader = ExtResource("2_k5pu3")
-shader_parameter/albedo = Color(0.0030197538, 0.274413, 0.42986482, 1)
+shader_parameter/albedo = Color(0.43723574, 0.6973441, 0.7600662, 1)
 shader_parameter/water_texture1 = ExtResource("3_iqu8w")
 shader_parameter/water_texture2 = ExtResource("3_iqu8w")
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_jvqv0")
@@ -66,6 +73,13 @@ background_mode = 2
 sky = SubResource("Sky_w8frs")
 ambient_light_source = 3
 ambient_light_color = Color(0.68235296, 0.63529414, 0.3529412, 1)
+tonemap_mode = 3
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.32565802, 0.6862119, 0.92166865, 1)
+fog_density = 1.0
+fog_depth_end = 229.0
+adjustment_saturation = 2.46
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_svua3"]
 
@@ -501,15 +515,35 @@ size = Vector3(3.4697266, 14.680176, 19.664185)
 
 [node name="root" type="Node3D"]
 
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("23_ndwfr")]
+transform = Transform3D(0.9751406, -4.825582e-09, -2.3019776, 0, 2.5, -5.240692e-09, 2.3019776, 2.0441644e-09, 0.9751406, 37.47038, 8.894583, -42.82555)
+
+[node name="Sketchfab_Scene2" parent="." instance=ExtResource("23_ndwfr")]
+transform = Transform3D(2.498524, -1.967655e-09, -0.085896924, 0, 2.5, -5.726791e-08, 0.085896924, 5.7234097e-08, 2.498524, 36.257156, 8.894583, -42.82555)
+
 [node name="Camera3D" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("1_u2c82")]
-transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 2.9578667, 5.5558205, 10.000004)
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 1.071518, 4.249448, 10.000004)
 follow_target = NodePath("../Penguin")
 follow_speed = 15.0
 x_max = 485.705
 y_min = 5.0
 
+[node name="snow" type="CPUParticles3D" parent="Camera3D"]
+transform = Transform3D(33.884346, 0, 0, 0, 0.9659258, -3.320959, 0, 0.25881907, 12.393988, 9.453906, 17.16498, -5.753423)
+amount = 256
+lifetime = 5.0
+mesh = SubResource("QuadMesh_sjhni")
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(1, 1, 1)
+gravity = Vector3(0, -2, 0)
+angle_min = -492.0
+angle_max = 264.0
+scale_amount_min = 0.1
+scale_amount_max = 0.5
+
 [node name="ocean" type="MeshInstance3D" parent="."]
-transform = Transform3D(4.178195, 0, 0, 0, 2, 0, 0, 0, 2, 315.2014, 0, -152.13065)
+transform = Transform3D(4.181798, 0, 0, 0, 2.0017247, 0, 0, 0, 2.0017247, 315.2014, 0, -152.13065)
 mesh = SubResource("PlaneMesh_mymsq")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("ShaderMaterial_3pxpg")
@@ -518,15 +552,21 @@ surface_material_override/0 = SubResource("ShaderMaterial_3pxpg")
 environment = SubResource("Environment_mx8sn")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
-transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, -12.928633, 24.717098, 10.502985)
+transform = Transform3D(0.47700524, -0.8488275, 0.2279431, -0.8649278, -0.40729818, 0.29327145, -0.15609607, -0.33704633, -0.9284578, 104.89026, 4.4269376, 0.9843044)
+shadow_enabled = true
+shadow_blur = 0.0
 
 [node name="Penguin" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("1_v3uhd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105327606, 2.8760986, -1.8757396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7810211, 1.569726, -1.8757396)
 collision_layer = 3
+axis_lock_linear_z = true
+axis_lock_angular_x = true
 jump_velocity = 15.0
 acceleration = 14.0
 down_slope_speed_increase_while_sliding = 80.0
 ui = NodePath("../UiFade")
+
+[node name="PenguinSoundController" parent="Penguin" instance=ExtResource("7_cssx7")]
 
 [node name="UiFade" parent="." instance=ExtResource("6_2sb77")]
 
@@ -1078,15 +1118,16 @@ time_interval = 0.75
 [node name="ending" type="Node3D" parent="."]
 transform = Transform3D(-0.09040685, 0, -12.666718, 0, 0.749, 0, 10.359606, 0, -0.110540695, 481.12656, 0.034362793, 0)
 
-[node name="ending_dialogue" type="Node3D" parent="ending"]
+[node name="ending_dialogue" type="Node3D" parent="ending" node_paths=PackedStringArray("ui")]
 transform = Transform3D(-0.00084232906, 0, 0.096521415, 0, 1.3351134, 0, -0.07894104, 0, -0.0006889075, 0, 0, 0)
-script = ExtResource("21_siio1")
+script = ExtResource("23_iycfq")
+ui = NodePath("../../UiFade")
 
 [node name="DialogueController" parent="ending/ending_dialogue" instance=ExtResource("10_2sb77")]
-player_talking = ExtResource("11_adxub")
-player_idle = ExtResource("12_ff0s2")
-npc_talking = ExtResource("22_ndwfr")
-npc_idle = ExtResource("22_ndwfr")
+player_talking = ExtResource("24_iycfq")
+player_idle = ExtResource("25_rcrbw")
+npc_talking = ExtResource("26_c88u2")
+npc_idle = ExtResource("26_c88u2")
 player_name = "Pen"
 
 [node name="Area3D" type="Area3D" parent="ending/ending_dialogue"]
@@ -1234,6 +1275,74 @@ cam = NodePath("../Camera3D")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2348633, 6.840088, 6.5322876)
 shape = SubResource("BoxShape3D_sjhni")
 
+[node name="iceberg" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(2.2635531, 0, 7.6716275, 0, 7.5185, 0, -4.944028, 0, 3.5123458, -2.3169518, -2.1010342, -35.596214)
+
+[node name="iceberg2" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(7.177186, 6.4544606, -3.5190723, -2.2208412, -2.6208053, -10.543427, -4.418787, 11.800805, -0.41679904, 35.414345, -2.1010342, -44.65394)
+
+[node name="iceberg3" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(2.2635531, 0, 7.6716275, 0, 7.5185, 0, -4.944028, 0, 3.5123458, 106.44588, -2.1010303, -36.14128)
+
+[node name="iceberg4" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(7.177186, 6.4544606, -3.5190723, -2.2208412, -2.6208053, -10.543427, -4.418787, 11.800805, -0.41679904, 144.17717, -2.1010303, -45.199005)
+
+[node name="iceberg5" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-5.204441, 0, 2.444046, 0, 7.5185, 0, -1.5750808, 0, -8.075709, 184.2099, -2.1010303, -24.748756)
+
+[node name="iceberg6" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-5.3476405, 10.820952, 0.062299907, -2.2208414, -2.6208057, -10.543428, -6.5146327, -7.9891214, 3.5431223, 170.13925, -2.1010303, -60.91102)
+
+[node name="iceberg7" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-5.204441, 0, 2.444046, 0, 7.5185, 0, -1.5750808, 0, -8.075709, 80.20597, -2.1010303, -85.961975)
+
+[node name="iceberg8" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-5.3476405, 10.820952, 0.062299907, -2.2208414, -2.6208057, -10.543428, -6.5146327, -7.9891214, 3.5431223, 66.13532, -2.1010303, -122.12424)
+
+[node name="iceberg9" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-2.2855334, 0, 7.65592, 0, 7.5185, 0, -4.9339056, 0, -3.546453, 295.12723, -2.1010303, -44.68245)
+
+[node name="iceberg10" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(1.3076775, 13.163071, -2.60428, -2.2208414, -2.6208057, -10.543428, -8.326324, 2.7663398, 2.4031897, 312.77133, -2.1010303, -79.2422)
+
+[node name="iceberg11" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-4.5800185, 0, -4.5479565, 0, 7.5185, 0, 2.9309583, 0, -7.1067944, 354.33447, -2.1010303, -96.36932)
+
+[node name="iceberg12" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-8.426648, 0.9632087, 2.732901, -2.2208416, -2.620806, -10.543428, -0.1711564, -13.416085, 2.2558477, 317.70837, -2.1010303, -109.184204)
+
+[node name="iceberg13" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-4.5800185, 0, -4.5479565, 0, 7.5185, 0, 2.9309583, 0, -7.1067944, 240.21158, -2.1010303, -57.12854)
+
+[node name="iceberg14" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-8.426648, 0.9632087, 2.732901, -2.2208416, -2.620806, -10.543428, -0.1711564, -13.416085, 2.2558477, 203.58546, -2.1010303, -69.94342)
+
+[node name="iceberg15" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(0.21262503, 0, 8.43099, 0, 7.5185, 0, -5.433405, 0, 0.3299291, 469.53867, -2.1010303, -19.709124)
+
+[node name="iceberg16" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(4.9566503, 10.458332, -3.4130573, -2.220841, -2.6208055, -10.543427, -6.81684, 8.45827, 0.95322156, 500.9876, -2.1010303, -42.43917)
+
+[node name="iceberg17" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-5.412338, 0, -0.81177115, 0, 7.5185, 0, 0.5231502, 0, -8.398301, 545.79004, -2.1010303, -38.755203)
+
+[node name="iceberg18" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-7.4238195, 6.9682875, 1.4054507, -2.220842, -2.6208062, -10.543428, -3.9905643, -11.504873, 3.2530456, 519.0209, -2.1010303, -66.84614)
+
+[node name="iceberg19" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-5.412338, 0, -0.81177115, 0, 7.5185, 0, 0.5231502, 0, -8.398301, 426.31927, -2.1010303, -55.802322)
+
+[node name="iceberg20" parent="." instance=ExtResource("25_sjhni")]
+transform = Transform3D(-7.4238195, 6.9682875, 1.4054507, -2.220842, -2.6208062, -10.543428, -3.9905643, -11.504873, 3.2530456, 399.55002, -2.1010303, -83.893265)
+
+[node name="shark_sign" parent="." instance=ExtResource("26_7sk5s")]
+transform = Transform3D(-0.33209467, 0.17277935, -0.6498926, 0.07862015, 0.72982687, 0.1538557, 0.6678563, 5.5879354e-09, -0.34127408, 155.11333, 0.4037065, -2.6107993)
+
+[connection signal="jumped" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_jumped"]
+[connection signal="sliding_finished" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_sliding_finished"]
+[connection signal="sliding_started" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_sliding_started"]
+[connection signal="walking_finished" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_walking_finished"]
+[connection signal="walking_started" from="Penguin" to="Penguin/PenguinSoundController" method="_on_penguin_walking_started"]
 [connection signal="body_entered" from="Sally/DialogueArea" to="Sally" method="_on_area_3d_body_entered"]
 [connection signal="dialogue_finished" from="Sally/DialogueController" to="Sally" method="_on_dialogue_finished"]
 [connection signal="body_entered" from="Sally/EntryArea" to="Sally" method="_on_entry_area_body_entered"]
