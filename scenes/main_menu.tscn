@@ -51,10 +51,8 @@ sky_material = SubResource("ProceduralSkyMaterial_wu84c")
 [sub_resource type="Environment" id="Environment_vue75"]
 background_mode = 2
 sky = SubResource("Sky_wu84c")
-tonemap_mode = 0
 glow_enabled = true
 glow_normalized = true
-glow_intensity = 0.8
 glow_strength = 0.67
 glow_blend_mode = 0
 fog_enabled = true

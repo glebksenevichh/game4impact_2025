@@ -73,7 +73,6 @@ background_mode = 2
 sky = SubResource("Sky_w8frs")
 ambient_light_source = 3
 ambient_light_color = Color(0.68235296, 0.63529414, 0.3529412, 1)
-tonemap_mode = 0
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.32565802, 0.6862119, 0.92166865, 1)
@@ -520,6 +519,9 @@ transform = Transform3D(0.9751406, -4.825582e-09, -2.3019776, 0, 2.5, -5.240692e
 
 [node name="Sketchfab_Scene2" parent="." instance=ExtResource("23_ndwfr")]
 transform = Transform3D(2.498524, -1.967655e-09, -0.085896924, 0, 2.5, -5.726791e-08, 0.085896924, 5.7234097e-08, 2.498524, 36.257156, 8.894583, -42.82555)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.99515903, -0.09827778, 0, 0.09827778, 0.99515903, 0, 2.3359911, 4.4399405)
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("follow_target") instance=ExtResource("1_u2c82")]
 transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 1.071518, 4.249448, 10.000004)
